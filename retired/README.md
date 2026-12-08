@@ -59,12 +59,19 @@ To repeat this cleanup on another computer, follow [`docs/cleanup-another-comput
 
 - **agency-agents installer:** `~/src/agency-agents/.local-install/manifest.json` still lists the 8 retired agents and code-reviewer. Running `install.py` copies them back into `~/.claude/agents/`. Remove them from that manifest, or delete them again after a run.
 - **ai-agent-skills-library superpowers-stack installer:** `07-install-agency-agents.sh` installs the agents its manifest lists. Since ai-agent-skills-library#14 that is 7; adding a retired agent back to the manifest restores it.
-- **ai-agent-skills-library `install.sh` and `dist/skills`:** the library still exports skills named frontend-design, code-review-excellence, bug-hunter, architecture, backend-architect, lint-and-validate and ai-product. Installing them into `~/.claude/skills` brings the duplicates back.
+- **Library installers:** source-scoped retirement rules now exclude four variants from distribution. Both installers filter Claude-only duplicates per destination. See [enforcement and recovery](../docs/SKILL-RETIREMENT.md).
 - **Codex copies:** `~/.codex/skills` holds its own copies of several archived skills (frontend-design, bug-hunter, architecture, backend-architect, lint-and-validate, ai-product, business-model-canvas, code-review-excellence). They affect Codex only; `openai/skills-curation/approved-skill-policy.json` still records the old `~/.claude` paths.
-- **graphify:** any global `pip install graphifyy` or `uv tool install` restores the rejected version. Use only a project's vetted runtime.
+- **Graphify:** the old global installer now exits without installing anything. Manual package installation can still bypass repository policy. Use only a project's vetted runtime.
 
 ## Sources
 
 - [`removed-log.md`](../removed-log.md): this library's record of the archived agents and the routing rewrite.
 - `~/.claude/removed-log.md`: the 2026-11-25 moves and the routing changes.
 - `~/.claude/vetting-log.md`: the graphify retirement and plugin vetting.
+
+## Enforcement update
+
+Version-Timestamp: 2026-12-08 09:37:08 AST
+
+The retirement manifest governs exact source variants. Three absent Claude standalone names remain blocked by explicit historical destination rules.
+Existing installations require a separate, backed-up cleanup. Installer updates do not delete local copies.

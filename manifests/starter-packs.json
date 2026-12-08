@@ -81,8 +81,7 @@
         "code-review-excellence",
         "test-driven-development",
         "systematic-debugging",
-        "verification-before-completion",
-        "lint-and-validate"
+        "verification-before-completion"
       ]
     },
     {
@@ -113,7 +112,6 @@
         "metrics-frameworks",
         "zero-to-launch",
         "ai-startup-building",
-        "ai-product",
         "ai-product-patterns"
       ]
     },
@@ -155,8 +153,7 @@
         "test-driven-development",
         "verification-before-completion",
         "awt-e2e-testing",
-        "playwright-skill",
-        "lint-and-validate"
+        "playwright-skill"
       ]
     },
     {
@@ -167,7 +164,6 @@
       "skills": [
         "local-gemma-worker",
         "local-llm-expert",
-        "graphify",
         "awesome-design-md",
         "claude-code-router",
         "agents-md",

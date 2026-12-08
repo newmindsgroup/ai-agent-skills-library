@@ -59,7 +59,7 @@ Four voice-aware agents have inline brand-voice-lock blocks at the top of their 
 
 ### Knowledge-graph navigation
 
-If `graphify-out/` exists in this repo, prefer querying the graph (`/graphify query "..."`) over grepping. Build the graph with `/graphify .` if it doesn't exist yet. Re-extract code-only changes with `graphify update .` (free, no API cost). Graphify is registered as a Claude Code skill by `09-install-graphify.sh`.
+Use repository search and file reads for codebase questions. Use Graphify only when project instructions specify a separately vetted runtime.
 
 ### Brand Voice — Single Source of Truth
 
@@ -89,7 +89,7 @@ Reach for these combos strategically — don't wait to be told. Full table in `r
 | "Generate a Midjourney/DALL-E/SD prompt" | Read `DESIGN.md` → `image-prompt-engineer` |
 | "Production is down" / "service crashed" | Skill `superpowers:systematic-debugging`, or the standalone `systematic-debugging` skill without Superpowers (root cause first, no guessing) |
 | "Ready to ship?" / "is this done?" | `reality-checker` |
-| "Map this codebase" / "before I work on it" | `/graphify <path>` |
+| "Map this codebase" / "before I work on it" | Repository search and file reads |
 
 ### Project-specific quality bar
 
@@ -119,3 +119,5 @@ $EDITOR CLAUDE.md
 git add CLAUDE.md
 git commit -m "Add agent-stack engineering rituals to CLAUDE.md"
 ```
+
+Version-Timestamp: 2026-12-08 09:37:08 AST

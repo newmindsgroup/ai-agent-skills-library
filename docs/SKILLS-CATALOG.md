@@ -3,7 +3,7 @@
 Complete generated index of every default-installable skill currently shipped in this repository.
 
 - Generated: 2026-09-15
-- Default-installable skills: 1303
+- Default-installable skills: 1299
 - Quarantined or gated skills removed from default export: 208
 
 For machine-readable discovery, use [`../dist/skills-index.json`](../dist/skills-index.json) or [`../dist/skills-index.tsv`](../dist/skills-index.tsv). For curated install subsets, see [`STARTER-PACKS.md`](STARTER-PACKS.md). For trust and provenance metadata, see [`SKILLS-TRUST.md`](SKILLS-TRUST.md). For removed or gated skills, see [`SKILLS-SAFETY.md`](SKILLS-SAFETY.md).
@@ -47,15 +47,15 @@ For machine-readable discovery, use [`../dist/skills-index.json`](../dist/skills
 
 | Category | Count |
 |---|---:|
-| AI, Agents, LLMs, Data | 643 |
+| AI, Agents, LLMs, Data | 641 |
 | Business, Strategy, Product, Growth | 117 |
 | Automation, Integrations, Productivity | 113 |
-| Frontend, UI, UX, Design | 106 |
+| Frontend, UI, UX, Design | 105 |
 | Backend, APIs, Databases | 90 |
 | General, Workflow, Research, Miscellaneous | 56 |
 | DevOps, Cloud, Infrastructure | 55 |
 | Content, SEO, Writing, Docs | 54 |
-| Testing, QA, Debugging, Review | 30 |
+| Testing, QA, Debugging, Review | 29 |
 | Languages, Frameworks, Specialist Tools | 22 |
 | Security, Compliance, Risk | 10 |
 | Media, Documents, Office, Creative | 2 |
@@ -95,7 +95,6 @@ For machine-readable discovery, use [`../dist/skills-index.json`](../dist/skills
 | [`ai-md`](../dist/skills/ai-md/) | Convert human-written CLAUDE.md into AI-native structured-label format. Battle-tested across 4 models. Same rules, fewer tokens, higher compliance. | `imported-review-recommended` |
 | [`ai-ml`](../dist/skills/ai-ml/) | AI and machine learning workflow covering LLM application development, RAG implementation, agent architecture, ML pipelines, and AI-powered features. | `imported-review-recommended` |
 | [`ai-native-cli`](../dist/skills/ai-native-cli/) | Design spec with 98 rules for building CLI tools that AI agents can safely use. Covers structured JSON output, error handling, input contracts, safety guardrails, exit codes, and agent self-description. | `imported-review-recommended` |
-| [`ai-product`](../dist/skills/ai-product/) | Every product will be AI-powered. The question is whether you'll | `imported` |
 | [`ai-product-patterns`](../dist/skills/ai-product-patterns/) | Builds AI-native products using OpenAI's development philosophy and modern AI UX patterns. Use when integrating AI features, designing for model improvements, implementing evals as product specs, or creating AI-first experiences. Based on Kevin Weil (OpenAI CPO) on building for future models, hybrid approaches, and cost optimization. | `imported` |
 | [`ai-reliability-evaluation`](../dist/skills/ai-reliability-evaluation/) | Design and run AI reliability evaluations across prompts, models, tools, agents, RAG, vector search, observability, cost, latency, safety, security boundaries, and release thresholds. Use before shipping or materially changing AI behavior, retrieval, tool access, model routing, or autonomous workflows. | `curated` |
 | [`ai-seo`](../dist/skills/ai-seo/) | When the user wants to optimize content for AI search engines, get cited by LLMs, or appear in AI-generated answers. Also use when the user mentions 'AI SEO,' 'AEO,' 'GEO,' 'LLMO,' 'answer engine optimization,' 'generative engine optimization,' 'LLM optimization,' 'AI Overviews,' 'optimize for ChatGPT,' 'optimize for Perplexity,' 'AI citations,' 'AI visibility,' 'zero-click search,' 'how do I show up in AI answers,' 'LLM mentions,' or 'optimize for Claude/Gemini.' Use this whenever someone wants their content to be cited or surfaced by AI assistants and AI search engines. For traditional technical and on-page SEO audits, see seo-audit. For structured data implementation, see schema-markup. | `imported-review-recommended` |
@@ -384,7 +383,6 @@ For machine-readable discovery, use [`../dist/skills-index.json`](../dist/skills
 | [`github-workflow-automation`](../dist/skills/github-workflow-automation/) | Patterns for automating GitHub workflows with AI assistance, inspired by [Gemini CLI](https://github.com/google-gemini/gemini-cli) and modern DevOps practices. | `imported` |
 | [`global-chat-agent-discovery`](../dist/skills/global-chat-agent-discovery/) | Discover and search 18K+ MCP servers and AI agents across 6+ registries using Global Chat's cross-protocol directory and MCP server. | `imported-review-recommended` |
 | [`gpt-taste`](../dist/skills/gpt-taste/) | Use when generating elite GSAP-heavy frontend pages with strict AIDA structure, wide hero typography, and gapless bento grids. | `imported-review-recommended` |
-| [`graphify`](../dist/skills/graphify/) | any input (code, docs, papers, images) → knowledge graph → clustered communities → HTML + JSON + audit report. Use when user asks any question about a codebase, project content, architecture, or file relationships — especially if graphify-out/ exists. Provides persistent graph with god nodes, community detection, and BFS/DFS query tools. | `imported-review-recommended` |
 | [`graphql`](../dist/skills/graphql/) | GraphQL gives clients exactly the data they need - no more, no | `imported` |
 | [`growth-engine`](../dist/skills/growth-engine/) | Motor de crescimento para produtos digitais -- growth hacking, SEO, ASO, viral loops, email marketing, CRM, referral programs e aquisicao organica. | `imported` |
 | [`helium-mcp`](../dist/skills/helium-mcp/) | Connect to Helium's MCP server for news research, media bias analysis, balanced perspectives, stock/options data, and semantic meme search across 3.2M+ articles and 5,000+ sources | `imported-review-recommended` |
@@ -1211,7 +1209,6 @@ For machine-readable discovery, use [`../dist/skills-index.json`](../dist/skills
 | [`fixing-motion-performance`](../dist/skills/fixing-motion-performance/) | Audit and fix animation performance issues including layout thrashing, compositor properties, scroll-linked motion, and blur effects. Use when animations stutter, transitions jank, or reviewing CSS/JS animation performance. | `imported` |
 | [`fp-refactor`](../dist/skills/fp-refactor/) | Use when refactoring imperative TypeScript into fp-ts patterns such as Either, TaskEither, Option, Reader, traversal, and composable pipelines. | `imported` |
 | [`fp-types-ref`](../dist/skills/fp-types-ref/) | Quick reference for fp-ts types. Use when user asks which type to use, needs Option/Either/Task decision help, or wants fp-ts imports. | `imported-review-recommended` |
-| [`frontend-design`](../dist/skills/frontend-design/) | You are a frontend designer-engineer, not a layout generator. | `imported` |
 | [`frontend-developer`](../dist/skills/frontend-developer/) | Build React components, implement responsive layouts, and handle client-side state management. Masters React 19, Next.js 15, and modern frontend architecture. | `imported-review-recommended` |
 | [`frontend-release-quality-gate`](../dist/skills/frontend-release-quality-gate/) | Run a frontend release gate across responsive layout, visual regressions, browser workflows, accessibility, keyboard behavior, screen-reader basics, performance budgets, console errors, network failures, SEO essentials, and implementation evidence. Use before shipping UI, design-to-code work, public websites, product dashboards, and customer portals. | `curated` |
 | [`full-output-enforcement`](../dist/skills/full-output-enforcement/) | Use when a task requires exhaustive unabridged output, complete files, or strict prevention of placeholders and skipped code. | `imported-review-recommended` |
@@ -1434,7 +1431,6 @@ For machine-readable discovery, use [`../dist/skills-index.json`](../dist/skills
 | [`filesystem-context`](../dist/skills/filesystem-context/) | Use for file-based context management, dynamic context discovery, and reducing context window bloat. Offload context to files for just-in-time loading. | `imported-review-recommended` |
 | [`hr-pro`](../dist/skills/hr-pro/) | Professional, ethical HR partner for hiring, onboarding/offboarding, PTO and leave, performance, compliant policies, and employee relations. | `imported` |
 | [`incident-response-incident-response`](../dist/skills/incident-response-incident-response/) | Guides incident response from triage through containment, diagnosis, communication, recovery, and post-incident learning. | `imported-review-recommended` |
-| [`lint-and-validate`](../dist/skills/lint-and-validate/) | MANDATORY: Run appropriate validation tools after EVERY code change. Do not finish a task until the code is error-free. | `imported-review-recommended` |
 | [`obsidian-markdown`](../dist/skills/obsidian-markdown/) | Create and edit Obsidian Flavored Markdown with wikilinks, embeds, callouts, properties, and other Obsidian-specific syntax. Use when working with .md files in Obsidian, or when the user mentions wikilinks, callouts, frontmatter, tags, embeds, or Obsidian notes. | `imported` |
 | [`performance-profiling`](../dist/skills/performance-profiling/) | Performance profiling principles. Measurement, analysis, and optimization techniques. | `imported-review-recommended` |
 | [`phase-gated-debugging`](../dist/skills/phase-gated-debugging/) | Use when debugging any bug. Enforces a 5-phase protocol where code edits are blocked until root cause is confirmed. Prevents premature fix attempts. | `imported` |

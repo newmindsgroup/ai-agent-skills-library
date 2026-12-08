@@ -1,12 +1,12 @@
 {
   "generated_at": "2026-09-15",
-  "total_skills": 1303,
+  "total_skills": 1299,
   "default_install_policy": "safe-default",
   "quarantined_skills": 208,
   "categories": [
     {
       "name": "AI, Agents, LLMs, Data",
-      "count": 643
+      "count": 641
     },
     {
       "name": "Business, Strategy, Product, Growth",
@@ -18,7 +18,7 @@
     },
     {
       "name": "Frontend, UI, UX, Design",
-      "count": 106
+      "count": 105
     },
     {
       "name": "Backend, APIs, Databases",
@@ -38,7 +38,7 @@
     },
     {
       "name": "Testing, QA, Debugging, Review",
-      "count": 30
+      "count": 29
     },
     {
       "name": "Languages, Frameworks, Specialist Tools",
@@ -81,7 +81,7 @@
       "url": "https://github.com/sickn33/antigravity-awesome-skills",
       "type": "github",
       "note": null,
-      "count": 1242,
+      "count": 1238,
       "license": "Apache-2.0, MIT"
     },
     {
@@ -148,11 +148,11 @@
   "trust_levels": [
     {
       "name": "imported-review-recommended",
-      "count": 755
+      "count": 753
     },
     {
       "name": "imported",
-      "count": 522
+      "count": 520
     },
     {
       "name": "curated",
@@ -166,11 +166,11 @@
   "risk_flags": [
     {
       "name": "shell-execution",
-      "count": 575
+      "count": 574
     },
     {
       "name": "secrets-sensitive",
-      "count": 461
+      "count": 460
     },
     {
       "name": "security-sensitive",
@@ -225,10 +225,9 @@
         "code-review-excellence",
         "test-driven-development",
         "systematic-debugging",
-        "verification-before-completion",
-        "lint-and-validate"
+        "verification-before-completion"
       ],
-      "count": 10
+      "count": 9
     },
     {
       "name": "business-strategy",
@@ -242,10 +241,9 @@
         "metrics-frameworks",
         "zero-to-launch",
         "ai-startup-building",
-        "ai-product",
         "ai-product-patterns"
       ],
-      "count": 8
+      "count": 7
     },
     {
       "name": "codex-essentials",
@@ -305,14 +303,13 @@
       "skills": [
         "local-gemma-worker",
         "local-llm-expert",
-        "graphify",
         "awesome-design-md",
         "claude-code-router",
         "agents-md",
         "ai-native-cli",
         "agent-manager-skill"
       ],
-      "count": 8
+      "count": 7
     },
     {
       "name": "ops-pipeline",
@@ -338,10 +335,9 @@
         "test-driven-development",
         "verification-before-completion",
         "awt-e2e-testing",
-        "playwright-skill",
-        "lint-and-validate"
+        "playwright-skill"
       ],
-      "count": 7
+      "count": 6
     },
     {
       "name": "release-safety",
@@ -988,23 +984,6 @@
       ],
       "bundles": [
         "local-ai-ops"
-      ]
-    },
-    {
-      "name": "ai-product",
-      "description": "Every product will be AI-powered. The question is whether you'll",
-      "category": "AI, Agents, LLMs, Data",
-      "path": "dist/skills/ai-product/",
-      "canonical_path": "sources/sickn33-antigravity-awesome-skills/skills/ai-product/",
-      "source_slug": "sickn33-antigravity-awesome-skills",
-      "source_label": "sickn33/antigravity-awesome-skills",
-      "source_repository": "https://github.com/sickn33/antigravity-awesome-skills",
-      "source_type": "github",
-      "trust_level": "imported",
-      "review_status": "frontmatter-validated",
-      "risk_flags": [],
-      "bundles": [
-        "business-strategy"
       ]
     },
     {
@@ -9997,21 +9976,6 @@
       "bundles": []
     },
     {
-      "name": "frontend-design",
-      "description": "You are a frontend designer-engineer, not a layout generator.",
-      "category": "Frontend, UI, UX, Design",
-      "path": "dist/skills/frontend-design/",
-      "canonical_path": "sources/sickn33-antigravity-awesome-skills/skills/frontend-design/",
-      "source_slug": "sickn33-antigravity-awesome-skills",
-      "source_label": "sickn33/antigravity-awesome-skills",
-      "source_repository": "https://github.com/sickn33/antigravity-awesome-skills",
-      "source_type": "github",
-      "trust_level": "imported",
-      "review_status": "frontmatter-validated",
-      "risk_flags": [],
-      "bundles": []
-    },
-    {
       "name": "frontend-dev-guidelines",
       "description": "You are a senior frontend engineer operating under strict architectural and performance standards. Use when creating components or pages, adding new features, or fetching or mutating data.",
       "category": "AI, Agents, LLMs, Data",
@@ -10729,25 +10693,6 @@
         "shell-execution"
       ],
       "bundles": []
-    },
-    {
-      "name": "graphify",
-      "description": "any input (code, docs, papers, images) → knowledge graph → clustered communities → HTML + JSON + audit report. Use when user asks any question about a codebase, project content, architecture, or file relationships — especially if graphify-out/ exists. Provides persistent graph with god nodes, community detection, and BFS/DFS query tools.",
-      "category": "AI, Agents, LLMs, Data",
-      "path": "dist/skills/graphify/",
-      "canonical_path": "sources/sickn33-antigravity-awesome-skills/skills/graphify/",
-      "source_slug": "sickn33-antigravity-awesome-skills",
-      "source_label": "sickn33/antigravity-awesome-skills",
-      "source_repository": "https://github.com/sickn33/antigravity-awesome-skills",
-      "source_type": "github",
-      "trust_level": "imported-review-recommended",
-      "review_status": "frontmatter-validated",
-      "risk_flags": [
-        "secrets-sensitive"
-      ],
-      "bundles": [
-        "local-ai-ops"
-      ]
     },
     {
       "name": "graphql",
@@ -12956,26 +12901,6 @@
         "secrets-sensitive"
       ],
       "bundles": []
-    },
-    {
-      "name": "lint-and-validate",
-      "description": "MANDATORY: Run appropriate validation tools after EVERY code change. Do not finish a task until the code is error-free.",
-      "category": "Testing, QA, Debugging, Review",
-      "path": "dist/skills/lint-and-validate/",
-      "canonical_path": "sources/sickn33-antigravity-awesome-skills/skills/lint-and-validate/",
-      "source_slug": "sickn33-antigravity-awesome-skills",
-      "source_label": "sickn33/antigravity-awesome-skills",
-      "source_repository": "https://github.com/sickn33/antigravity-awesome-skills",
-      "source_type": "github",
-      "trust_level": "imported-review-recommended",
-      "review_status": "frontmatter-validated",
-      "risk_flags": [
-        "shell-execution"
-      ],
-      "bundles": [
-        "builder-stack",
-        "qa-debugging"
-      ]
     },
     {
       "name": "linux-shell-scripting",

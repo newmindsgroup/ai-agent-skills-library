@@ -1,4 +1,5 @@
 # AI Agent Skills Library - Windows PowerShell installer
+# Version-Timestamp: 2026-12-08 09:37:08 AST
 #
 # Usage:
 #   iwr -useb https://raw.githubusercontent.com/newmindsgroup/ai-agent-skills-library/main/install.ps1 | iex
@@ -151,6 +152,7 @@ function Skills-ForCategory($rows, $category) {
 }
 
 function Skills-ForBundle($bundlesDir, $bundle) {
+    if ($bundle -cnotmatch '^[a-z0-9][a-z0-9-]*$') { throw "Invalid bundle name." }
     $bundleFile = Join-Path $bundlesDir "$bundle.txt"
     if (-not (Test-Path $bundleFile)) {
         Err "Unknown bundle: $bundle"
@@ -162,6 +164,7 @@ function Skills-ForBundle($bundlesDir, $bundle) {
 }
 
 # Download
+try {
 $tmp = Join-Path $env:TEMP ("ai-skills-" + [guid]::NewGuid())
 New-Item -ItemType Directory -Path $tmp | Out-Null
 $zipPath = Join-Path $tmp "main.zip"
@@ -189,6 +192,31 @@ $quarantineTsv = Join-Path $archiveRoot "dist\quarantine-index.tsv"
 $bundlesDir = Join-Path $archiveRoot "dist\bundles"
 $rows = Read-IndexRows $indexTsv
 $quarantineRows = Read-IndexRows $quarantineTsv
+$retirementTsv = Join-Path $archiveRoot "dist\retirement-index.tsv"
+if (-not (Test-Path $retirementTsv)) { throw "Archive lacks retirement policy. Use a current release." }
+$retirementRows = Read-IndexRows $retirementTsv
+if ((Get-Content $retirementTsv -First 1) -cne "name`tsource_slug`ttools`tstatus`treason") { throw "Invalid retirement policy header." }
+if ($retirementRows.Count -eq 0) { throw "Empty retirement policy." }
+$seenRetirements = @{}
+foreach ($rule in $retirementRows) {
+    if ($rule.name -cnotmatch '^[a-z0-9][a-z0-9-]*$' -or $rule.source_slug -cnotmatch '^(\*|[a-z0-9][a-z0-9-]*)$' -or
+        -not $rule.tools -or ($rule.source_slug -eq '*' -and $rule.tools -ne 'claude-code') -or
+        -not $rule.reason -or $rule.status -cnotmatch '^(retired|quarantine)$' -or $seenRetirements.ContainsKey($rule.name)) {
+        throw "Invalid retirement policy."
+    }
+    foreach ($ruleTool in ($rule.tools -split ',')) {
+        if ($ruleTool -cnotmatch '^(\*|claude-code|codex|cursor|windsurf|opencode|antigravity)$') { throw "Invalid retirement tool." }
+    }
+    $seenRetirements[$rule.name] = $true
+}
+function Get-RetirementRules($name, $targetTool) {
+    $sourceRow = @($rows | Where-Object { $_.name -eq $name })
+    return @($retirementRows | Where-Object {
+        $_.name -eq $name -and ($sourceRow.Count -eq 0 -or $_.source_slug -eq '*' -or $_.source_slug -eq $sourceRow[0].source_slug) -and
+        (($_.tools -split ',') -contains '*' -or ($_.tools -split ',') -contains $targetTool)
+    })
+}
+
 
 if ($Categories) {
     Write-Host ""
@@ -240,25 +268,34 @@ if ($Search -and $Skill.Count -eq 0 -and -not $Bundle -and -not $Category) {
 
 $skills = @()
 if ($Bundle) {
-    $skills += Skills-ForBundle $bundlesDir $Bundle
+    $selection = @(Skills-ForBundle $bundlesDir $Bundle)
+    if ($selection.Count -eq 0) { throw "Bundle selects no skills." }
+    $skills += $selection
 }
 if ($Category) {
-    $skills += Skills-ForCategory $rows $Category
+    $selection = @(Skills-ForCategory $rows $Category)
+    if ($selection.Count -eq 0) { throw "Category selects no skills." }
+    $skills += $selection
 }
 if ($Skill.Count -gt 0) {
     $skills += $Skill
 }
 if ($skills.Count -eq 0) {
     if (-not $All) {
-        Warn "No skill, bundle, or category selected. Installing the full safe-default export for backward compatibility."
-        Warn "For a smaller setup, use -Bundle codex-essentials or run -Bundles to see starter packs."
+        throw "Select skills, -Bundle, or -Category. Bulk installation requires -All."
     }
     $skills = Get-ChildItem $srcDir -Directory | Sort-Object Name | Select-Object -ExpandProperty Name
 }
 
 $skills = @($skills | Where-Object { $_.Trim() -ne "" } | Select-Object -Unique)
 foreach ($s in $skills) {
-    if (-not (Test-Path (Join-Path $srcDir $s))) {
+    if ($s -cnotmatch '^[a-z0-9][a-z0-9-]*$') { throw "Invalid skill name: $s" }
+    $globalRule = @(Get-RetirementRules $s '*')
+    if ($globalRule.Count -gt 0) {
+        if ($Skill -contains $s) { throw "Retired skill: $s. $($globalRule[0].reason)" }
+        continue
+    }
+    if (-not (Test-Path (Join-Path (Join-Path $srcDir $s) "SKILL.md"))) {
         $blocked = Find-QuarantineSkill $quarantineRows $s
         if ($blocked) {
             Err "Skill blocked by safety policy: $s"
@@ -331,6 +368,23 @@ function Target-Dir($tool, $scope) {
     return $null
 }
 
+# Preflight every destination before copying any files.
+$plans = @{}
+foreach ($t in $tools) {
+    $targetTool = ($t -split ':')[0]
+    $allowed = @()
+    foreach ($s in $skills) {
+        $blocked = @(Get-RetirementRules $s $targetTool)
+        if ($blocked.Count -gt 0) {
+            if ($Skill -contains $s) { throw "Retired for ${targetTool}: $s. $($blocked[0].reason)" }
+            Warn "Skipping $s for ${targetTool}: $($blocked[0].reason)"
+        } else {
+            $allowed += $s
+        }
+    }
+    $plans[$targetTool] = @($allowed)
+}
+
 if ($DryRun) {
     Write-Host ""
     Write-Host "Dry run"
@@ -339,7 +393,7 @@ if ($DryRun) {
         $toolName = $parts[0]
         $toolScope = if ($Scope) { $Scope } else { $parts[1] }
         $dest = Target-Dir $toolName $toolScope
-        Info "Would install $($skills.Count) skill(s) into $toolName ($toolScope) at $dest"
+        Info "Would install $($plans[$toolName].Count) skill(s) into $toolName ($toolScope) at $dest"
     }
     Remove-Item $tmp -Recurse -Force -ErrorAction SilentlyContinue
     exit 0
@@ -353,10 +407,12 @@ foreach ($t in $tools) {
     $dest = Target-Dir $toolName $toolScope
     if (-not $dest) { Warn "Unknown tool: $toolName"; continue }
 
+    $targetSkills = @($plans[$toolName])
+    if ($targetSkills.Count -eq 0) { Info "No eligible skills for $toolName."; continue }
     Write-Host ""
     Info "Installing into $toolName ($toolScope) -> $dest"
     New-Item -ItemType Directory -Path $dest -Force | Out-Null
-    foreach ($s in $skills) {
+    foreach ($s in $targetSkills) {
         $target = Join-Path $dest $s
         if (Test-Path $target) {
             if ($Force) {
@@ -382,7 +438,7 @@ foreach ($t in $tools) {
             "## Installed skills",
             ""
         )
-        foreach ($s in $skills) {
+        foreach ($s in $targetSkills) {
             $lines += "- [``$s``](skills/$s/SKILL.md)"
         }
         $lines += ""
@@ -399,3 +455,7 @@ if ($Update) {
 }
 Info "Restart your IDE for skills to load."
 Remove-Item $tmp -Recurse -Force -ErrorAction SilentlyContinue
+
+} finally {
+    if ($tmp -and (Test-Path $tmp)) { Remove-Item $tmp -Recurse -Force -ErrorAction SilentlyContinue }
+}

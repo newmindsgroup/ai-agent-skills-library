@@ -94,15 +94,21 @@ For the full catalog with dependencies + install priority + decision tree, see [
 
 **macOS / Linux:**
 ```bash
-curl -fsSL https://raw.githubusercontent.com/newmindsgroup/ai-agent-skills-library/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/newmindsgroup/ai-agent-skills-library/main/install.sh | bash -s -- --bundle codex-essentials
 ```
 
 **Windows PowerShell:**
 ```powershell
-iwr -useb https://raw.githubusercontent.com/newmindsgroup/ai-agent-skills-library/main/install.ps1 | iex
+& ([scriptblock]::Create((iwr -useb https://raw.githubusercontent.com/newmindsgroup/ai-agent-skills-library/main/install.ps1))) -Bundle codex-essentials
 ```
 
-The installer auto-detects your IDE and installs every skill into the right location. It supports:
+The installer detects your IDE and installs only your selected skills or bundle. It preserves existing copies unless you request an update.
+
+Choose a bundle or explicit skills. No selection stops without installing anything. Use `--all` or PowerShell `-All` only for deliberate bulk installation.
+
+Source-specific retirement rules apply to every selection and update. Claude-only retirements do not block eligible Codex variants. See [retirement policy](docs/SKILL-RETIREMENT.md).
+
+Supported apps:
 
 - **Claude Code** → `.claude/skills/` or `~/.claude/skills/`
 - **Cursor** → `.cursor/skills/` (with `.cursor/rules/` fallback)
@@ -284,6 +290,6 @@ MIT — see [LICENSE](LICENSE).
 
 ## Daily skill curation policy
 
-Version-Timestamp: 2026-09-15T21:41:51.840856-04:00
+Version-Timestamp: 2026-12-08 09:37:08 AST
 
 Use the [approved daily skill policy](curation/day-to-day/REPOSITORY-SYNC.md) before installing global skills. The source archive is broader than the active daily collection.

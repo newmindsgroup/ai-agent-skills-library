@@ -1,0 +1,109 @@
+{
+  "version": 1,
+  "version_timestamp": "2026-12-08 09:37:08 AST",
+  "scope": "Exact source variants, plus three explicitly recorded absent Claude standalone names. No plugin publisher ban. Existing installations remain untouched.",
+  "skills": [
+    {
+      "name": "graphify",
+      "source_slug": "sickn33-antigravity-awesome-skills",
+      "tools": [
+        "*"
+      ],
+      "status": "quarantine",
+      "reason": "Broad automatic triggering and unpinned global package installation. Use only a separately vetted project runtime."
+    },
+    {
+      "name": "frontend-design",
+      "source_slug": "sickn33-antigravity-awesome-skills",
+      "tools": [
+        "*"
+      ],
+      "status": "quarantine",
+      "reason": "Community variant overrides project design systems. This rule does not target the separate Anthropic plugin."
+    },
+    {
+      "name": "ai-product",
+      "source_slug": "sickn33-antigravity-awesome-skills",
+      "tools": [
+        "*"
+      ],
+      "status": "retired",
+      "reason": "Truncated routing description; superseded by maintained AI product workflows."
+    },
+    {
+      "name": "lint-and-validate",
+      "source_slug": "sickn33-antigravity-awesome-skills",
+      "tools": [
+        "*"
+      ],
+      "status": "retired",
+      "reason": "Superseded by project-specific engineering-quality-gate checks."
+    },
+    {
+      "name": "code-review-excellence",
+      "source_slug": "sickn33-antigravity-awesome-skills",
+      "tools": [
+        "claude-code"
+      ],
+      "status": "retired",
+      "reason": "Claude standalone duplicate; use the installed code review workflow."
+    },
+    {
+      "name": "bug-hunter",
+      "source_slug": "sickn33-antigravity-awesome-skills",
+      "tools": [
+        "claude-code"
+      ],
+      "status": "retired",
+      "reason": "Claude standalone duplicate; use the installed debugging workflow."
+    },
+    {
+      "name": "architecture",
+      "source_slug": "sickn33-antigravity-awesome-skills",
+      "tools": [
+        "claude-code"
+      ],
+      "status": "retired",
+      "reason": "Claude standalone duplicate; preserve the Codex variant."
+    },
+    {
+      "name": "backend-architect",
+      "source_slug": "sickn33-antigravity-awesome-skills",
+      "tools": [
+        "claude-code"
+      ],
+      "status": "retired",
+      "reason": "Claude standalone duplicate; preserve the Codex variant."
+    },
+    {
+      "name": "grill-me",
+      "source_slug": "*",
+      "tools": [
+        "claude-code"
+      ],
+      "status": "retired",
+      "historical_absent": true,
+      "reason": "Historical Claude standalone duplicate. Source variant is absent; review the retirement register before reintroducing this standalone name."
+    },
+    {
+      "name": "security-audit",
+      "source_slug": "*",
+      "tools": [
+        "claude-code"
+      ],
+      "status": "retired",
+      "historical_absent": true,
+      "reason": "Historical Claude standalone duplicate. Source variant is absent; review the retirement register before reintroducing this standalone name."
+    },
+    {
+      "name": "business-model-canvas",
+      "source_slug": "*",
+      "tools": [
+        "claude-code"
+      ],
+      "status": "retired",
+      "historical_absent": true,
+      "reason": "Historical Claude standalone duplicate. Source variant is absent; review the retirement register before reintroducing this standalone name."
+    }
+  ]
+}

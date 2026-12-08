@@ -16,7 +16,7 @@ In sequence:
 6. **MCP: Chroma** — local vector RAG over a knowledge library
 7. **agency-agents cherry-pick** ([msitarzewski/agency-agents](https://github.com/msitarzewski/agency-agents), MIT) — 16 specialist sub-agents (engineering, marketing, design, testing) auto-routed via "Use PROACTIVELY when..." description triggers. Voice-aware ones inject brand-voice DNA paths from client config.
 8. **MCP: Firecrawl** ([mendableai/firecrawl-mcp-server](https://github.com/mendableai/firecrawl-mcp-server)) — 14 tools: scrape, search, crawl, structured extract, persistent browser sessions. Optional; skipped gracefully if `FIRECRAWL_API_KEY` is empty.
-9. **Graphify** ([safishamsi/graphify](https://github.com/safishamsi/graphify)) — turns any folder into a queryable knowledge graph the agent reads instead of grepping. CLI + Claude Code skill (registers `/graphify` slash command).
+9. Global Graphify installation is retired. Project-specific runtimes require separate vetting.
 
 Each install is its own script. Run all in sequence with `scripts/install-all.sh`, or run individually.
 
@@ -98,3 +98,5 @@ MIT.
 Quarterly: re-crawl Anthropic's official Claude Code marketplace, refresh MCP server versions, run `99-verify-all.sh` on each deployed VPS.
 
 Per-install: update `implementation-log.md` with the date, version installed, and any client-specific configuration deviations.
+
+Version-Timestamp: 2026-12-08 09:37:08 AST
