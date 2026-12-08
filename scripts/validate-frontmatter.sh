@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Version-Timestamp: 2026-12-08 09:43:14 AST
 # Lightweight validator for SKILL.md frontmatter that doesn't require the agentskills CLI.
 # Checks: file exists, name field present + matches folder, description present and 1-1024 chars,
 # license present, file under 500 lines (warning).
@@ -74,7 +75,7 @@ for skill in "$SKILLS_ROOT"/*/; do
   fi
 
   # license field
-  if ! echo "$fm" | grep -qE '^license:'; then
+  if ! grep -qE '^license:' <<< "$fm"; then
     echo "[warn] $name — frontmatter missing 'license' (add 'license: MIT')"
     warn=$((warn+1))
   fi
