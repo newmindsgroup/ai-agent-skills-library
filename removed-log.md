@@ -20,7 +20,8 @@ Agents moved out of the shipped library into `archive/agents/`, unchanged. Nothi
 ## Do not reinstall
 
 - The 10 agents above, unless restored on purpose.
-- Synced plugins being turned off: Superpowers, Design Superpowers, Design Drift, Website Design, and the second Figma copy.
+- Historical account-specific plugin removals belong in private configuration records. They are not a global publisher or plugin-name ban.
+- Superpowers remains supported by the client stack. Consolidate duplicate installations by exact source and runtime.
 
 ## Routing rewritten on 2026-11-25
 
@@ -40,3 +41,5 @@ Files: `installers/superpowers-stack/config/CLAUDE.md.template`, `sources/origin
 ## Not changed here
 
 The generated `dist/skills` copies of ai-engineer, code-reviewer and prompt-engineering-expert are separate skills vendored under `sources/`; they are not the archived agents and stay as they are.
+
+Version-Timestamp: 2026-12-08 09:37:08 AST

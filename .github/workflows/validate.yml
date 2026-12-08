@@ -30,6 +30,11 @@ jobs:
       - name: Test generated output portability
         run: ruby scripts/tests/generated-output-test.rb
 
+      - name: Test retirement policy and Unix installer boundaries
+        run: |
+          ruby scripts/tests/retirement-policy-test.rb
+          python3 scripts/tests/retirement-install-test.py
+
       - name: Check generated exports and indexes
         run: bash scripts/check-generated.sh
 
@@ -64,6 +69,12 @@ jobs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
+
+      - name: Test PowerShell retirement boundaries
+        shell: pwsh
+        env:
+          INSTALLER_RUNTIME: powershell
+        run: python scripts/tests/retirement-install-test.py
 
       - name: Smoke test PowerShell installer from commit archive
         shell: pwsh

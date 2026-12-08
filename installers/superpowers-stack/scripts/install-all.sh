@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Version-Timestamp: 2026-12-08 09:37:08 AST
 # Convenience wrapper. Runs every install script in order, stopping on first failure.
 # Idempotent — safe to re-run.
 
@@ -16,7 +17,7 @@ bash "${SCRIPT_DIR}/05-install-mcp-playwright.sh"
 bash "${SCRIPT_DIR}/06-install-mcp-chroma.sh"
 bash "${SCRIPT_DIR}/07-install-agency-agents.sh"
 bash "${SCRIPT_DIR}/08-install-firecrawl-mcp.sh"
-bash "${SCRIPT_DIR}/09-install-graphify.sh"
+# Global Graphify is retired. No automatic replacement is installed.
 bash "${SCRIPT_DIR}/99-verify-all.sh"
 
 log_step "install-all complete"

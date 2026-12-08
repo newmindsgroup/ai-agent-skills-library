@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Version-Timestamp: 2026-12-08 09:43:14 AST
 # Shared helpers sourced by every install script.
 # Provides: logging, error trapping, config loading, idempotency primitives.
 
@@ -59,7 +60,7 @@ mcp_server_installed() {
   if ! command -v claude >/dev/null 2>&1; then
     return 1
   fi
-  claude mcp list 2>/dev/null | grep -q "^${name}\b" && return 0 || return 1
+  claude mcp list 2>/dev/null | grep "^${name}\b" >/dev/null && return 0 || return 1
 }
 
 # Returns 0 if the named Claude Code plugin is already installed
@@ -68,7 +69,7 @@ plugin_installed() {
   if ! command -v claude >/dev/null 2>&1; then
     return 1
   fi
-  claude plugin list 2>/dev/null | grep -q "${name}" && return 0 || return 1
+  claude plugin list 2>/dev/null | grep "${name}" >/dev/null && return 0 || return 1
 }
 
 # ---- Verification helpers ----

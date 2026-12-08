@@ -7,4 +7,3 @@ code-review-excellence
 test-driven-development
 systematic-debugging
 verification-before-completion
-lint-and-validate

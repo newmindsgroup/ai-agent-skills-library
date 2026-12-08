@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 #
 # AI Agent Skills Library - universal installer
+# Version-Timestamp: 2026-12-08 09:37:08 AST
 #
 # Usage:
 #   curl -fsSL https://raw.githubusercontent.com/newmindsgroup/ai-agent-skills-library/main/install.sh | bash
@@ -135,7 +136,7 @@ dedupe() {
 }
 
 has_skill() {
-  [[ -d "$SRC_DIR/$1" ]]
+  [[ -f "$SRC_DIR/$1/SKILL.md" ]]
 }
 
 find_archive_root() {
@@ -239,6 +240,7 @@ skills_for_category() {
 
 skills_for_bundle() {
   local bundle="$1"
+  [[ "$bundle" =~ ^[a-z0-9][a-z0-9-]*$ ]] || { err "Invalid bundle name."; return 1; }
   local bundle_file="$BUNDLES_DIR/$bundle.txt"
   [[ -f "$bundle_file" ]] || {
     err "Unknown bundle: $bundle"
@@ -270,6 +272,26 @@ if [[ ! -d "$SRC_DIR" ]]; then
 fi
 INDEX_TSV="$ARCHIVE_ROOT/dist/skills-index.tsv"
 QUARANTINE_TSV="$ARCHIVE_ROOT/dist/quarantine-index.tsv"
+RETIREMENT_TSV="$ARCHIVE_ROOT/dist/retirement-index.tsv"
+[[ -f "$RETIREMENT_TSV" ]] || { err "Archive lacks retirement policy. Use a current release."; exit 1; }
+awk -F '\t' '
+  NR == 1 { if ($0 != "name\tsource_slug\ttools\tstatus\treason") exit 1; next }
+  NF != 5 || $1 !~ /^[a-z0-9][a-z0-9-]*$/ || $2 !~ /^(\*|[a-z0-9][a-z0-9-]*)$/ || $3 == "" || $5 == "" { exit 1 }
+  $2 == "*" && $3 != "claude-code" { exit 1 }
+  $4 != "retired" && $4 != "quarantine" { exit 1 }
+  { if (seen[$1]++) exit 1; n=split($3, t, ","); for(i=1;i<=n;i++) if(t[i] !~ /^(\*|claude-code|codex|cursor|windsurf|opencode|antigravity)$/) exit 1 }
+  END { if (NR < 2) exit 1 }
+' "$RETIREMENT_TSV" || { err "Invalid retirement policy."; exit 1; }
+retirement_reason() {
+  local name="$1" selected_tool="$2"
+  awk -F '\t' -v name="$name" -v tool="$selected_tool" '
+    FILENAME == ARGV[1] { if (FNR > 1 && $1 == name) source=$3; next }
+    FNR > 1 && $1 == name && (source == "" || source == $2 || $2 == "*") {
+      n=split($3, tools, ","); for(i=1;i<=n;i++) if(tools[i]=="*" || tools[i]==tool) {print $5; exit}
+    }
+  ' "$INDEX_TSV" "$RETIREMENT_TSV"
+}
+
 BUNDLES_DIR="$ARCHIVE_ROOT/dist/bundles"
 [[ -d "$SRC_DIR" ]] || { err "Could not locate installable skills in archive."; exit 1; }
 
@@ -313,18 +335,22 @@ fi
 # ---------- determine skills to install ----------
 SKILLS=()
 if [[ -n "$BUNDLE_FILTER" ]]; then
-  while IFS= read -r skill; do SKILLS+=("$skill"); done < <(skills_for_bundle "$BUNDLE_FILTER")
+  bundle_selection="$(skills_for_bundle "$BUNDLE_FILTER")" || exit 1
+  [[ -n "$bundle_selection" ]] || { err "Bundle selects no skills."; exit 1; }
+  while IFS= read -r skill; do SKILLS+=("$skill"); done <<< "$bundle_selection"
 fi
 if [[ -n "$CATEGORY_FILTER" ]]; then
-  while IFS= read -r skill; do SKILLS+=("$skill"); done < <(skills_for_category "$CATEGORY_FILTER")
+  category_selection="$(skills_for_category "$CATEGORY_FILTER")" || exit 1
+  [[ -n "$category_selection" ]] || { err "Category selects no skills."; exit 1; }
+  while IFS= read -r skill; do SKILLS+=("$skill"); done <<< "$category_selection"
 fi
 if [[ ${#REQUESTED_SKILLS[@]} -gt 0 ]]; then
   SKILLS+=("${REQUESTED_SKILLS[@]}")
 fi
 if [[ ${#SKILLS[@]} -eq 0 ]]; then
   if [[ "$INSTALL_ALL" -eq 0 ]]; then
-    warn "No skill, bundle, or category selected. Installing the full safe-default export for backward compatibility."
-    warn "For a smaller setup, use --bundle codex-essentials or run --bundles to see starter packs."
+    err "Select skills, --bundle, or --category. Bulk installation requires --all."
+    exit 64
   fi
   while IFS= read -r d; do SKILLS+=("$(basename "$d")"); done < <(find "$SRC_DIR" -mindepth 1 -maxdepth 1 -type d | sort)
 fi
@@ -335,6 +361,14 @@ while IFS= read -r skill; do
 done < <(printf '%s\n' "${SKILLS[@]}" | dedupe)
 SKILLS=("${DEDUPED_SKILLS[@]}")
 for skill in "${SKILLS[@]}"; do
+  [[ "$skill" =~ ^[a-z0-9][a-z0-9-]*$ ]] || { err "Invalid skill name: $skill"; exit 64; }
+  global_reason="$(retirement_reason "$skill" "*")"
+  if [[ -n "$global_reason" ]]; then
+    for requested in "${REQUESTED_SKILLS[@]+${REQUESTED_SKILLS[@]}}"; do
+      [[ "$requested" != "$skill" ]] || { err "Retired skill: $skill. $global_reason"; exit 1; }
+    done
+    continue
+  fi
   if ! has_skill "$skill"; then
     if record="$(quarantine_record "$skill")"; then
       status="${record%%$'\t'*}"
@@ -418,6 +452,31 @@ target_dir() {
   esac
 }
 
+# Build all destination plans before any writes. Explicit requests fail; groups skip.
+plan_skills() {
+  local selected_tool="$1" skill reason requested
+  for skill in "${SKILLS[@]}"; do
+    reason="$(retirement_reason "$skill" "$selected_tool")"
+    if [[ -n "$reason" ]]; then
+      for requested in "${REQUESTED_SKILLS[@]+${REQUESTED_SKILLS[@]}}"; do
+        [[ "$requested" != "$skill" ]] || { err "Retired for $selected_tool: $skill. $reason"; return 1; }
+      done
+      warn "Skipping $skill for $selected_tool: $reason" >&2
+    else
+      printf '%s\n' "$skill"
+    fi
+  done
+}
+for t in "${TOOLS_DETECTED[@]}"; do
+  plan_skills "${t%%:*}" > "$TMPDIR/plan-${t%%:*}.txt" || exit 1
+done
+load_plan() {
+  SKILLS_FOR_TOOL=()
+  while IFS= read -r skill; do
+    [[ -z "$skill" ]] || SKILLS_FOR_TOOL+=("$skill")
+  done < "$TMPDIR/plan-$1.txt"
+}
+
 if [[ "$DRY_RUN" -eq 1 ]]; then
   head1 "Dry run"
   for t in "${TOOLS_DETECTED[@]}"; do
@@ -425,7 +484,8 @@ if [[ "$DRY_RUN" -eq 1 ]]; then
     scope="${t##*:}"
     [[ -n "$SCOPE" ]] && scope="$SCOPE"
     dest="$(target_dir "$tool" "$scope")" || { warn "Unknown tool:$tool"; continue; }
-    info "Would install ${#SKILLS[@]} skill(s) into $tool ($scope) at $dest"
+    load_plan "$tool"
+    info "Would install ${#SKILLS_FOR_TOOL[@]} skill(s) into $tool ($scope) at $dest"
   done
   exit 0
 fi
@@ -439,10 +499,12 @@ for t in "${TOOLS_DETECTED[@]}"; do
 
   dest="$(target_dir "$tool" "$scope")" || { warn "Unknown tool:$tool"; continue; }
 
+  load_plan "$tool"
+  [[ ${#SKILLS_FOR_TOOL[@]} -gt 0 ]] || { info "No eligible skills for $tool."; continue; }
   head1 "Installing into $tool ($scope) -> $dest"
   mkdir -p "$dest"
 
-  for skill in "${SKILLS[@]}"; do
+  for skill in "${SKILLS_FOR_TOOL[@]}"; do
     if [[ -d "$dest/$skill" ]]; then
       if [[ "$FORCE" -eq 1 ]]; then
         rm -rf "${dest:?}/${skill:?}"
@@ -466,7 +528,7 @@ for t in "${TOOLS_DETECTED[@]}"; do
       echo ""
       echo "## Installed skills"
       echo ""
-      for s in "${SKILLS[@]}"; do echo "- [\`$s\`](skills/$s/SKILL.md)"; done
+      for s in "${SKILLS_FOR_TOOL[@]}"; do echo "- [\`$s\`](skills/$s/SKILL.md)"; done
       echo ""
       echo "Read each skill's \`SKILL.md\` frontmatter to know when to trigger it."
     } > AGENTS.md

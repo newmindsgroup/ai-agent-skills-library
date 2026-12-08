@@ -1,0 +1,12 @@
+name	source_slug	tools	status	reason
+graphify	sickn33-antigravity-awesome-skills	*	quarantine	Broad automatic triggering and unpinned global package installation. Use only a separately vetted project runtime.
+frontend-design	sickn33-antigravity-awesome-skills	*	quarantine	Community variant overrides project design systems. This rule does not target the separate Anthropic plugin.
+ai-product	sickn33-antigravity-awesome-skills	*	retired	Truncated routing description; superseded by maintained AI product workflows.
+lint-and-validate	sickn33-antigravity-awesome-skills	*	retired	Superseded by project-specific engineering-quality-gate checks.
+code-review-excellence	sickn33-antigravity-awesome-skills	claude-code	retired	Claude standalone duplicate; use the installed code review workflow.
+bug-hunter	sickn33-antigravity-awesome-skills	claude-code	retired	Claude standalone duplicate; use the installed debugging workflow.
+architecture	sickn33-antigravity-awesome-skills	claude-code	retired	Claude standalone duplicate; preserve the Codex variant.
+backend-architect	sickn33-antigravity-awesome-skills	claude-code	retired	Claude standalone duplicate; preserve the Codex variant.
+grill-me	*	claude-code	retired	Historical Claude standalone duplicate. Source variant is absent; review the retirement register before reintroducing this standalone name.
+security-audit	*	claude-code	retired	Historical Claude standalone duplicate. Source variant is absent; review the retirement register before reintroducing this standalone name.
+business-model-canvas	*	claude-code	retired	Historical Claude standalone duplicate. Source variant is absent; review the retirement register before reintroducing this standalone name.

@@ -40,10 +40,9 @@
         "code-review-excellence",
         "test-driven-development",
         "systematic-debugging",
-        "verification-before-completion",
-        "lint-and-validate"
+        "verification-before-completion"
       ],
-      "count": 10
+      "count": 9
     },
     {
       "name": "business-strategy",
@@ -57,10 +56,9 @@
         "metrics-frameworks",
         "zero-to-launch",
         "ai-startup-building",
-        "ai-product",
         "ai-product-patterns"
       ],
-      "count": 8
+      "count": 7
     },
     {
       "name": "codex-essentials",
@@ -120,14 +118,13 @@
       "skills": [
         "local-gemma-worker",
         "local-llm-expert",
-        "graphify",
         "awesome-design-md",
         "claude-code-router",
         "agents-md",
         "ai-native-cli",
         "agent-manager-skill"
       ],
-      "count": 8
+      "count": 7
     },
     {
       "name": "ops-pipeline",
@@ -153,10 +150,9 @@
         "test-driven-development",
         "verification-before-completion",
         "awt-e2e-testing",
-        "playwright-skill",
-        "lint-and-validate"
+        "playwright-skill"
       ],
-      "count": 7
+      "count": 6
     },
     {
       "name": "release-safety",

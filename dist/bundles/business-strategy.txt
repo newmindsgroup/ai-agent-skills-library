@@ -4,5 +4,4 @@ okr-frameworks
 metrics-frameworks
 zero-to-launch
 ai-startup-building
-ai-product
 ai-product-patterns

@@ -40,7 +40,7 @@ A focused meta-review skill for improving project instructions from observed pat
 ## Builder Stack
 
 - Bundle: `builder-stack`
-- Skills: 10
+- Skills: 9
 - Best for: Software teams building or maintaining application code.
 
 Planning, architecture, API design, implementation, review, debugging, and validation skills for product engineering.
@@ -56,12 +56,11 @@ Planning, architecture, API design, implementation, review, debugging, and valid
 | [`test-driven-development`](../dist/skills/test-driven-development/) | Business, Strategy, Product, Growth | `imported-review-recommended` |
 | [`systematic-debugging`](../dist/skills/systematic-debugging/) | AI, Agents, LLMs, Data | `imported-review-recommended` |
 | [`verification-before-completion`](../dist/skills/verification-before-completion/) | AI, Agents, LLMs, Data | `imported` |
-| [`lint-and-validate`](../dist/skills/lint-and-validate/) | Testing, QA, Debugging, Review | `imported-review-recommended` |
 
 ## Business Strategy
 
 - Bundle: `business-strategy`
-- Skills: 8
+- Skills: 7
 - Best for: Founders, product leads, and strategy work from idea through launch.
 
 Business model, startup validation, strategy, OKR, metrics, and AI-product skills.
@@ -74,7 +73,6 @@ Business model, startup validation, strategy, OKR, metrics, and AI-product skill
 | [`metrics-frameworks`](../dist/skills/metrics-frameworks/) | Business, Strategy, Product, Growth | `imported` |
 | [`zero-to-launch`](../dist/skills/zero-to-launch/) | AI, Agents, LLMs, Data | `imported` |
 | [`ai-startup-building`](../dist/skills/ai-startup-building/) | AI, Agents, LLMs, Data | `imported-review-recommended` |
-| [`ai-product`](../dist/skills/ai-product/) | AI, Agents, LLMs, Data | `imported` |
 | [`ai-product-patterns`](../dist/skills/ai-product-patterns/) | AI, Agents, LLMs, Data | `imported` |
 
 ## Codex Essentials
@@ -136,7 +134,7 @@ Frontend implementation, visual reference, animation, accessibility, and UX pers
 ## Local AI Ops
 
 - Bundle: `local-ai-ops`
-- Skills: 8
+- Skills: 7
 - Best for: People building a local/private AI-agent workstation or Codex-adjacent tooling setup.
 
 Local model delegation, repo graphing, design references, Claude routing, agent docs, and AI-native CLI patterns.
@@ -145,7 +143,6 @@ Local model delegation, repo graphing, design references, Claude routing, agent 
 |---|---|---|
 | [`local-gemma-worker`](../dist/skills/local-gemma-worker/) | AI, Agents, LLMs, Data | `imported` |
 | [`local-llm-expert`](../dist/skills/local-llm-expert/) | AI, Agents, LLMs, Data | `imported-review-recommended` |
-| [`graphify`](../dist/skills/graphify/) | AI, Agents, LLMs, Data | `imported-review-recommended` |
 | [`awesome-design-md`](../dist/skills/awesome-design-md/) | AI, Agents, LLMs, Data | `imported` |
 | [`claude-code-router`](../dist/skills/claude-code-router/) | AI, Agents, LLMs, Data | `imported` |
 | [`agents-md`](../dist/skills/agents-md/) | AI, Agents, LLMs, Data | `imported` |
@@ -170,7 +167,7 @@ Inbox triage, calendar scheduling, pipeline reporting, and competitive monitorin
 ## QA and Debugging
 
 - Bundle: `qa-debugging`
-- Skills: 7
+- Skills: 6
 - Best for: Teams that want fewer false-done claims and stronger app-quality checks.
 
 Exploratory testing, browser QA, bug hunting, TDD, validation, and completion-verification skills.
@@ -183,7 +180,6 @@ Exploratory testing, browser QA, bug hunting, TDD, validation, and completion-ve
 | [`verification-before-completion`](../dist/skills/verification-before-completion/) | AI, Agents, LLMs, Data | `imported` |
 | [`awt-e2e-testing`](../dist/skills/awt-e2e-testing/) | AI, Agents, LLMs, Data | `imported-review-recommended` |
 | [`playwright-skill`](../dist/skills/playwright-skill/) | Testing, QA, Debugging, Review | `imported-review-recommended` |
-| [`lint-and-validate`](../dist/skills/lint-and-validate/) | Testing, QA, Debugging, Review | `imported-review-recommended` |
 
 ## Release Safety
 

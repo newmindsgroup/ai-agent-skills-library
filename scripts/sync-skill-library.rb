@@ -1,4 +1,5 @@
 #!/usr/bin/env ruby
+# Version-Timestamp: 2026-12-08 09:37:08 AST
 # Sync the organized source-of-truth skill tree into compatibility exports.
 #
 # Canonical source tree:
@@ -17,6 +18,7 @@ require "set"
 require "uri"
 require "yaml"
 require_relative "lib/generated-output"
+require_relative "lib/retirement-policy"
 
 # Read all files as UTF-8 regardless of the shell locale. Without this, an unset
 # locale (LANG/LC_ALL empty) makes Ruby default to US-ASCII, and any non-ASCII
@@ -272,6 +274,14 @@ quarantined_skills = safety_policy.fetch("skills", [])
 generated_at = GeneratedOutput.date(manifest)
 categories = load_existing_categories(manifest)
 entries = skill_entries(categories)
+retirements = RetirementPolicy.load(File.join(ROOT, "manifests", "skill-retirement-policy.json"), entries)
+retired_exports = entries.select { |entry| RetirementPolicy.blocked?(retirements, entry, "*") }
+entries -= retired_exports
+retirement_rows = ["name\tsource_slug\ttools\tstatus\treason"]
+retirements.each do |rule|
+  retirement_rows << [rule["name"], rule["source_slug"], rule["tools"].join(","), rule["status"], rule["reason"]].join("\t")
+end
+File.write(File.join(ROOT, "dist", "retirement-index.tsv"), retirement_rows.join("\n") + "\n")
 grouped = entries.group_by { |entry| entry["source"]["slug"] }
 starter_packs = load_starter_packs(entries)
 bundle_memberships = Hash.new { |hash, key| hash[key] = [] }
@@ -301,7 +311,9 @@ File.write(DIST_README, <<~MARKDOWN)
   This directory is generated from `../sources/<source>/skills/`.
   It contains only the safe default install set. Skills removed by the safety
   policy are preserved under `../quarantine/` and documented in
-  `../docs/SKILLS-SAFETY.md`.
+  `../docs/SKILLS-SAFETY.md`. Retired source variants remain in `sources/`
+  for review, excluded by `../manifests/skill-retirement-policy.json`.
+  Destination-specific restrictions are enforced by both installers.
 
   Agent Skills-compatible tools generally expect a flat layout:
 
@@ -319,6 +331,7 @@ File.write(DIST_README, <<~MARKDOWN)
 
   - `skills-index.json` - machine-readable search index
   - `skills-index.tsv` - shell-friendly search index
+  - `retirement-index.tsv` - source-scoped distribution and app retirement rules
   - `quarantine-index.json` and `quarantine-index.tsv` - blocked/gated skill index
   - `bundles.json` and `bundles/*.txt` - starter-pack definitions for installers
 MARKDOWN
