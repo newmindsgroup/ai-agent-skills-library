@@ -24,6 +24,9 @@ jobs:
       # the CLI automatically if present. When the CLI ships, re-add an install
       # step here with a PINNED version — do not auto-install an unpinned name.
 
+      - name: Validate native discovery and export boundaries
+        run: python3 scripts/tests/native-discovery-test.py
+
       - name: Validate all skills
         run: bash scripts/validate-all.sh
 
@@ -69,6 +72,9 @@ jobs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
+
+      - name: Test native discovery on Windows
+        run: python scripts/tests/native-discovery-test.py
 
       - name: Test PowerShell retirement boundaries
         shell: pwsh

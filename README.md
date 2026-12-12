@@ -68,25 +68,22 @@ Before installing into an environment with secrets, production access, or sensit
 
 Retired and duplicate skills, agents and plugins: see [`retired/README.md`](retired/README.md), and [`docs/cleanup-another-computer.md`](docs/cleanup-another-computer.md) to repeat the cleanup on another computer.
 
-Offensive-security and large-scale scraping/OSINT skills are dual-use and are **not** installed by default; they are gated behind the opt-in [`security-offensive`](docs/STARTER-PACKS.md) starter pack and require explicit authorization and lawful data handling before use. Licensing and attribution for every redistributed source are recorded in [`NOTICE.md`](NOTICE.md).
+Quarantine is not an install option. The default export is not a blanket security endorsement. Review source licenses in [NOTICE.md](NOTICE.md) and confirm permissions before using a skill.
 
 ## Quick install
 
-### Option A — Claude Code plugin marketplace (recommended for Claude Code users)
+Start with a reviewed checkout and an isolated project. For **native Codex discovery**, preview one of two pinned, Markdown-only design skills using [the project-only guide](docs/INSTALL.md#codex-cli-openai). This route does not install globally, modify instructions or download third-party code.
 
-```bash
-# In Claude Code:
-/plugin marketplace add newmindsgroup/ai-agent-skills-library
-/plugin install agent-foundation@ai-agent-skills-library
-```
+### Option A — Claude Code
 
-The marketplace exposes five bundles:
+Prefer a reviewed project skill under `.claude/skills/`. Confirm it appears in a fresh session. The marketplace manifest lists six proposed bundles, not a verified installation. Do not assume a listed path has been loaded.
 
 - **`agent-foundation`** — operating principles + design methodology + human-voice + brand-blueprint-builder + tool-leverage-heuristics + brand-ssot-precedence. Load on every project. Six skills make any AI tool act as an institutional agent: signal over noise, on-brand voice, strategic tool-fire decisions, brand canon precedence.
 - **`content-engine`** — newsletter, social, brand-drift.
 - **`ops-pipeline`** — inbox triage, calendar, pipeline, competitive intel.
 - **`agent-self-improvement`** — weekly meta-review that improves your CLAUDE.md.
 - **`agency-agents`** — 7 specialist sub-agents (engineering, workflow mapping, content, visual). Auto-route on natural-language triggers. Tenant-agnostic when installed via this bundle (defers to `brand-ssot-precedence` for voice).
+- **`prompt-engineering-expert`** — prompt design and evaluation.
 
 For the full catalog with dependencies + install priority + decision tree, see [`docs/SKILLS-CATALOG.md`](docs/SKILLS-CATALOG.md).
 
@@ -112,7 +109,7 @@ Supported apps:
 
 - **Claude Code** → `.claude/skills/` or `~/.claude/skills/`
 - **Cursor** → `.cursor/skills/` (with `.cursor/rules/` fallback)
-- **Codex / AGENTS.md** → generates an `AGENTS.md` at repo root pointing to `skills/`
+- **Codex (legacy installer)** → copies to `skills/` and creates `AGENTS.md` when absent. This is not native skill discovery.
 - **Windsurf** → `.windsurf/skills/`
 - **OpenCode** → `.opencode/skills/` or `~/.config/opencode/skills/`
 - **Google Antigravity** → `.agent/skills/` or `~/.gemini/antigravity/skills/`
@@ -183,7 +180,7 @@ Full placeholder reference: [`docs/PLACEHOLDERS.md`](docs/PLACEHOLDERS.md).
 
 ### Skills
 
-This repository now ships **1305 default-installable skills**. Canonical source folders live under `sources/<source-repo>/skills/`, and the installer-ready flat export lives under `dist/skills/`.
+See the [generated index](dist/skills-index.json) for current export counts before tool-specific retirements. Canonical source folders live under `sources/<source-repo>/skills/`, and the installer-ready flat export lives under `dist/skills/`.
 
 Another **208 skills** are preserved under [`quarantine/`](quarantine/) but removed from the default installer/export path because they raised offensive-security, external-account automation, high-stakes advice, public-figure persona, or over-broad meta-skill concerns. See [`docs/SKILLS-SAFETY.md`](docs/SKILLS-SAFETY.md).
 
@@ -280,7 +277,7 @@ See [`prompts/README.md`](prompts/README.md). Three reusable system-prompt templ
 
 ## What this repo does not do
 
-**There is no true "universal auto-installer" protocol today.** No spec exists in 2026 that lets every IDE take a Git URL and automatically figure out which adapter to use. This repo's `install.sh` is the closest practical equivalent: it reads the environment, detects the IDE, and installs the right files. The Claude Code marketplace path (Option A above) is the supported native path for Claude Code specifically.
+**There is no true "universal auto-installer" protocol today.** No spec exists in 2026 that lets every IDE take a Git URL and automatically figure out which adapter to use. This repo's `install.sh` is the closest practical equivalent: it reads the environment, detects the IDE, and installs the right files. Verify discovery in each tool separately. A copied file alone is not proof of activation.
 
 Every skill is portable — the canonical `SKILL.md` is the Agent Skills standard, and adapters are thin pointers to it, not parallel copies.
 

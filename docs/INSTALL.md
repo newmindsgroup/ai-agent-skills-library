@@ -1,12 +1,12 @@
 # Detailed install guide
 
-The one-line `install.sh` handles every supported IDE automatically. This doc is for teammates who want to understand what it's doing, or who use a tool the installer doesn't cover (Claude Projects, ChatGPT Custom GPTs, Gemini Gems).
+The legacy installer detects several tools and may select more than one. Use explicit tools and project scope. For native Codex discovery, use the separate project-only option below. This doc is for teammates who want to understand what it's doing, or who use a tool the installer doesn't cover (Claude Projects, ChatGPT Custom GPTs, Gemini Gems).
 
 This repo keeps canonical skills organized by source under `sources/<source-folder>/skills/`. The installer uses the generated safe-default flat export at `dist/skills/`, because IDEs expect `<skills-root>/<skill-name>/SKILL.md`.
 
 ## Discovery-first installs
 
-You do not have to install all 1305 default-installable skills at once. The installer can list, search, preview, and install curated starter packs.
+The [generated index](../dist/skills-index.json) tracks current inventory, not approval for global activation. The installer can list, search, preview, and install curated starter packs.
 
 Skills removed by the safety policy are preserved under `quarantine/` and documented in [`SKILLS-SAFETY.md`](SKILLS-SAFETY.md); they are not installed by the one-line installer.
 
@@ -52,13 +52,13 @@ The script scans `~/.codex/skills`, `~/.agents/skills`, and Codex runtime/plugin
 
 ## Native Agent Skills support
 
-These tools read the Agent Skills format directly from the folder the installer writes to. Nothing else required.
+Verify the active project and profile first. Review the skill body and references before use. Installation is not permission to send messages, publish, spend money or change access.
 
 ### Claude Code
 
 - **Project**: `.claude/skills/<name>/SKILL.md`
 - **Global**: `~/.claude/skills/<name>/SKILL.md`
-- Skills auto-load. Start a new session to pick them up.
+- Confirm [Claude Code skills](https://code.claude.com/docs/en/skills) in a new session. Do not assume plugin installation merely because a marketplace lists the skill.
 
 ### Cursor
 
@@ -67,8 +67,24 @@ These tools read the Agent Skills format directly from the folder the installer 
 
 ### Codex CLI (OpenAI)
 
-- Uses `AGENTS.md` at the project root. The installer writes one if missing, pointing to skills in `skills/`.
-- Global skills: `~/.codex/skills/<name>/` (if your Codex version supports it).
+[OpenAI documents](https://learn.chatgpt.com/docs/build-skills) project discovery at `.agents/skills/<name>/SKILL.md` and user discovery at `~/.agents/skills/`. The legacy installers instead copy to project `skills/` (and may create an `AGENTS.md` pointer) or user `~/.codex/skills/`. Those copies do not prove native discovery. Do not bulk-migrate them.
+
+**Project-only option** (Python 3.10+, run from a reviewed library checkout): choose `design-methodology` for a design process or `brand-ssot-precedence` for reconciling a project’s brand files. Review the original Markdown under `sources/original/skills/`. Ignore embedded installer examples. Neither skill needs another install for this check.
+
+```bash
+python3 scripts/codex-project-skill.py design-methodology --project /path/to/project
+# After reviewing the preview and the destination:
+python3 scripts/codex-project-skill.py design-methodology --project /path/to/project --apply
+python3 scripts/codex-project-skill.py design-methodology --project /path/to/project --check
+```
+
+Use a separate Git project root with a direct, non-linked path. The adapter accepts only the two pinned Markdown file sets, checks source and export bytes after line-ending normalization, and rejects blocked names, links or conflicting files. It does not download, invoke a skill, change `AGENTS.md`, or install globally. A changed source needs review and new pins. Inspect the project diff before committing or sharing it: other agents may discover the same files.
+
+In a fresh Codex session rooted in that project, confirm the skill and its path appear once. Request a read-only explanation of the relevant design steps, not execution. If absent, check the session directory and skill settings before trying another copy. To undo, remove only a folder this run created, after checking for local changes. Never delete unrelated skills or the whole discovery root.
+
+### Orca
+
+[Orca launches the selected agent](https://orca.dev/docs/agents/supported). Verify the actual Codex, Claude Code or OpenCode profile and worktree, not a separate Orca skill folder. Choose Manual under Settings → Agents → Agent Permissions before a new launch and check custom arguments separately. Verify discovery inside the actual worktree. Do not copy secrets or global configuration.
 
 ### Windsurf (Codeium)
 
@@ -79,7 +95,7 @@ These tools read the Agent Skills format directly from the folder the installer 
 
 - **Project**: `.opencode/skills/<name>/SKILL.md`
 - **Global**: `~/.config/opencode/skills/<name>/SKILL.md`
-- Loaded on demand via OpenCode's native skill discovery.
+- Check [OpenCode discovery](https://opencode.ai/docs/skills/) before copying. The same project may expose shared skills already. Confirm the selected skill in a fresh session.
 
 ### Google Antigravity
 
