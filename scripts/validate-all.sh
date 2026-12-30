@@ -26,6 +26,7 @@ bash scripts/validate-frontmatter.sh "$SKILLS_ROOT"
 
 # Ensure quarantined/gated skills cannot quietly re-enter the default install path
 ruby scripts/validate-safety-policy.rb
+python3 scripts/tests/distribution-test.py
 
 # Optional second pass with the Agent Skills CLI.
 if [[ "${FULL_SPEC:-0}" == "1" ]]; then
@@ -34,12 +35,10 @@ if [[ "${FULL_SPEC:-0}" == "1" ]]; then
     validator=(agentskills validate)
   elif command -v agent-skills >/dev/null 2>&1; then
     validator=(agent-skills validate)
-  elif command -v npx >/dev/null 2>&1; then
-    validator=(npx -y agent-skills-cli validate)
   else
     echo ""
     echo "FULL_SPEC=1 requested, but no Agent Skills CLI runner was found."
-    echo "Install with: npm install -g agent-skills-cli"
+    echo "Use a separately verified CLI installation."
     exit 1
   fi
 

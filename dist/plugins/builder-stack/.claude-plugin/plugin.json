@@ -1,0 +1,8 @@
+{
+  "name": "builder-stack",
+  "description": "Plan feature delivery, review interfaces and verify API and release behavior.",
+  "version": "2.0.0",
+  "author": {
+    "name": "New Minds Group"
+  }
+}

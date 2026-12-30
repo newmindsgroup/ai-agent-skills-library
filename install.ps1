@@ -1,16 +1,8 @@
 # AI Agent Skills Library - Windows PowerShell installer
-# Version-Timestamp: 2026-12-08 09:37:08 AST
+# Version-Timestamp: 2026-12-30 15:19:32 AST
 #
-# Usage:
-#   iwr -useb https://raw.githubusercontent.com/newmindsgroup/ai-agent-skills-library/main/install.ps1 | iex
-#   & ([scriptblock]::Create((iwr -useb ...))) -Skill newsletter-drafter
-#   & ([scriptblock]::Create((iwr -useb ...))) -Bundle codex-essentials
-#   & ([scriptblock]::Create((iwr -useb ...))) -Search "business model"
-#   & ([scriptblock]::Create((iwr -useb ...))) -Quarantine
-#   & ([scriptblock]::Create((iwr -useb ...))) -QuarantineSearch "stripe"
-#   & ([scriptblock]::Create((iwr -useb ...))) -List
-#   & ([scriptblock]::Create((iwr -useb ...))) -DryRun -Bundle agent-foundation
-#   & ([scriptblock]::Create((iwr -useb ...))) -Tool codex -Scope project -Force -Skill newsletter-drafter
+# Compatibility mode. Use the local checkout by default.
+# ./install.ps1 -Tool codex -Scope project -Bundle agent-foundation -DryRun
 
 param(
     [string[]]$Skill = @(),
@@ -34,7 +26,7 @@ param(
 
 $ErrorActionPreference = "Stop"
 $RepoUrl = if ($env:REPO_URL) { $env:REPO_URL } else { "https://github.com/newmindsgroup/ai-agent-skills-library" }
-$TarUrl  = if ($env:TARBALL_URL) { $env:TARBALL_URL } else { "$RepoUrl/archive/refs/heads/main.zip" }
+$TarUrl = $env:TARBALL_URL
 
 function Info($m) { Write-Host "[info] $m" -ForegroundColor Cyan }
 function Ok($m)   { Write-Host "[ ok ] $m" -ForegroundColor Green }
@@ -105,7 +97,7 @@ function Search-Skills($rows, $query, $srcDir) {
     $needle = $query.ToLowerInvariant()
     if ($rows.Count -gt 0) {
         $rows | Where-Object {
-            ($_.name + " " + $_.category + " " + $_.source_slug + " " + $_.source_label + " " + $_.trust_level + " " + $_.bundles + " " + $_.description).ToLowerInvariant().Contains($needle)
+            ($_.name + " " + $_.category + " " + $_.source_slug + " " + $_.source_label + " " + $_.trust_level + " " + $_.bundles + " " + $_.description + " " + $_.tags).ToLowerInvariant().Contains($needle)
         } | Sort-Object name | ForEach-Object {
             "{0,-36} {1,-38} {2}" -f $_.name, $_.category, $_.description
         }
@@ -167,12 +159,15 @@ function Skills-ForBundle($bundlesDir, $bundle) {
 try {
 $tmp = Join-Path $env:TEMP ("ai-skills-" + [guid]::NewGuid())
 New-Item -ItemType Directory -Path $tmp | Out-Null
+if ($TarUrl) {
+if ($TarUrl -cnotmatch '^https://github\.com/newmindsgroup/ai-agent-skills-library/archive/[a-f0-9]{40}\.zip$|^http://127\.0\.0\.1:[0-9]+/fixture\.zip$') { throw "Use a pinned repository archive." }
 $zipPath = Join-Path $tmp "main.zip"
 Info "Downloading skills archive..."
 Invoke-WebRequest -Uri $TarUrl -OutFile $zipPath -UseBasicParsing
 Expand-Archive -Path $zipPath -DestinationPath $tmp -Force
 
 $archiveRoot = Get-ArchiveRoot $tmp
+} else { $archiveRoot = $PSScriptRoot }
 if (-not $archiveRoot) {
     Err "Could not locate dist\skills in archive."
     exit 1
@@ -190,6 +185,7 @@ if (-not (Test-Path $srcDir)) {
 $indexTsv = Join-Path $archiveRoot "dist\skills-index.tsv"
 $quarantineTsv = Join-Path $archiveRoot "dist\quarantine-index.tsv"
 $bundlesDir = Join-Path $archiveRoot "dist\bundles"
+if (!(Test-Path $indexTsv) -or !(Test-Path $quarantineTsv)) { throw "Missing index or policy." }
 $rows = Read-IndexRows $indexTsv
 $quarantineRows = Read-IndexRows $quarantineTsv
 $retirementTsv = Join-Path $archiveRoot "dist\retirement-index.tsv"
@@ -326,16 +322,10 @@ function Detect-Tools {
     if (Test-Path ".opencode") { $found += "opencode:project" }
     if (Test-Path ".agent")    { $found += "antigravity:project" }
 
-    if ($found.Count -eq 0) {
-        if (Test-Path "$env:USERPROFILE\.claude")            { $found += "claude-code:global" }
-        if (Test-Path "$env:USERPROFILE\.cursor")            { $found += "cursor:global" }
-        if (Test-Path "$env:USERPROFILE\.codex")             { $found += "codex:global" }
-        if (Test-Path "$env:APPDATA\opencode")               { $found += "opencode:global" }
-        if (Test-Path "$env:USERPROFILE\.gemini\antigravity") { $found += "antigravity:global" }
-    }
     return ($found | Select-Object -Unique)
 }
 
+if ($Scope -eq "global" -and !$Tool) { throw "Choose one global tool." }
 if ($Tool) {
     $effective = if ($Scope) { $Scope } else { "project" }
     $tools = @("${Tool}:${effective}")
@@ -372,6 +362,17 @@ function Target-Dir($tool, $scope) {
 $plans = @{}
 foreach ($t in $tools) {
     $targetTool = ($t -split ':')[0]
+    $scopeName = if ($Scope) { $Scope } else { ($t -split ':')[1] }
+    $folder = Target-Dir $targetTool $scopeName
+    if (!$folder) { throw "Unknown destination." }
+    $parent = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($folder)
+    while ($parent) {
+        $item = Get-Item -LiteralPath $parent -Force -ErrorAction SilentlyContinue
+        if ($item -and (!$item.PSIsContainer -or ($item.Attributes -band [IO.FileAttributes]::ReparsePoint))) { throw "Unsafe destination." }
+        $parent = Split-Path -Parent $parent
+    }
+    $instructions = Get-Item -LiteralPath 'AGENTS.md' -Force -ErrorAction SilentlyContinue
+    if ($instructions -and ($instructions.Attributes -band [IO.FileAttributes]::ReparsePoint)) { throw "Linked project instructions." }
     $allowed = @()
     foreach ($s in $skills) {
         $blocked = @(Get-RetirementRules $s $targetTool)
@@ -379,10 +380,22 @@ foreach ($t in $tools) {
             if ($Skill -contains $s) { throw "Retired for ${targetTool}: $s. $($blocked[0].reason)" }
             Warn "Skipping $s for ${targetTool}: $($blocked[0].reason)"
         } else {
+            if (@($rows | Where-Object { $_.name -ceq $s -and $_.source_slug }).Count -ne 1) { throw "Unindexed skill: $s" }
+            if (Find-QuarantineSkill $quarantineRows $s) { throw "Quarantined skill: $s" }
+            $src = Join-Path $srcDir $s
+            if ((Get-Item -LiteralPath $src -Force).LinkType -or (Get-ChildItem -LiteralPath $src -Recurse -Force | Where-Object LinkType)) { throw "Linked source." }
             $allowed += $s
         }
     }
     $plans[$targetTool] = @($allowed)
+}
+
+foreach ($targetTool in $plans.Keys) {
+    $selected = @($plans[$targetTool])
+    if ($selected.Count -gt 0) {
+        & python -I (Join-Path $PSScriptRoot 'scripts/codex-project-skill.py') --verify-export $archiveRoot @selected
+        if ($LASTEXITCODE -ne 0) { throw "Package verification failed." }
+    }
 }
 
 if ($DryRun) {
@@ -414,13 +427,9 @@ foreach ($t in $tools) {
     New-Item -ItemType Directory -Path $dest -Force | Out-Null
     foreach ($s in $targetSkills) {
         $target = Join-Path $dest $s
-        if (Test-Path $target) {
-            if ($Force) {
-                Remove-Item $target -Recurse -Force
-            } else {
-                Warn "  $s already exists, skipping. Use -Force or -Update to reinstall."
-                continue
-            }
+        if (Get-Item -LiteralPath $target -Force -ErrorAction SilentlyContinue) {
+            Warn "Preserving existing $target. Compare locally before replacement."
+            continue
         }
         Copy-Item (Join-Path $srcDir $s) $target -Recurse
         Ok "  Installed $s"
@@ -451,7 +460,7 @@ foreach ($t in $tools) {
 Write-Host ""
 Ok "$count skill(s) installed."
 if ($Update) {
-    Info "Update mode was enabled; existing selected skills were refreshed."
+    Info "Existing copies were preserved."
 }
 Info "Restart your IDE for skills to load."
 Remove-Item $tmp -Recurse -Force -ErrorAction SilentlyContinue

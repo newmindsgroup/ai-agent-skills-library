@@ -13,7 +13,7 @@ Rules identify both the skill name and source folder. A similarly named plugin f
 | Community frontend-design | Quarantined | Overrides project design systems and platform conventions |
 | Imported ai-product | Retired | Truncated routing description and replacement workflows |
 | Imported lint-and-validate | Retired | Replaced by project-specific quality checks |
-| code-review-excellence, bug-hunter, architecture, backend-architect | Retired for Claude standalone installation | Duplicate Claude workflows; eligible Codex variants remain available |
+| code-review-excellence, bug-hunter, architecture, backend-architect | Retired for Claude standalone installation | Duplicate Claude workflows; these variants are outside the pinned distribution |
 
 All table rows refer to `sickn33-antigravity-awesome-skills` source variants.
 Three absent Claude standalone names also remain blocked: `grill-me`, `security-audit`, and `business-model-canvas`.
@@ -33,7 +33,7 @@ Every detected app receives its own installation plan.
 Dry runs and updates use those same rules.
 An empty category or missing bundle fails instead of selecting everything.
 
-Existing local copies remain untouched unless explicitly selected for an eligible update.
+Existing local copies remain untouched during updates.
 These rules do not remove local files, uninstall plugins, or inspect other computers.
 Project-specific tools remain eligible for separate vetting outside this global distribution policy.
 

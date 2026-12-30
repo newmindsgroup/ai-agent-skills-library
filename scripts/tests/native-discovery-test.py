@@ -36,6 +36,8 @@ class Discovery(unittest.TestCase):
         entry = library / 'scripts' / ENTRY.name
         entry.parent.mkdir(parents=True)
         shutil.copyfile(ENTRY, entry)
+        (library / 'manifests').mkdir()
+        shutil.copyfile(ROOT / 'manifests/distribution.json', library / 'manifests/distribution.json')
         for root in ('dist/skills', 'sources/original/skills'):
             shutil.copytree(ROOT / root / BRAND, library / root / BRAND)
         for name in ('quarantine', 'retirement'):
@@ -71,6 +73,21 @@ class Discovery(unittest.TestCase):
         self.assertTrue((self.target / DESIGN / 'references/iteration-playbook.md').is_file())
         self.assertEqual(rules.read_bytes(), b'local instructions')
 
+    def test_portable_install_and_check(self):
+        for tool, folder in [('claude-code', '.claude'), ('cursor', '.cursor')]:
+            self.invoke('financial-reporting', '--tool', tool, '--apply')
+            self.invoke('financial-reporting', '--tool', tool, '--check')
+            self.assertTrue((self.project / folder / 'skills/financial-reporting/SKILL.md').is_file())
+        self.assertFalse((self.project / 'AGENTS.md').exists())
+
+    def test_all_published_skills_in_each_layout(self):
+        policy = json.loads((ROOT / 'manifests/distribution.json').read_text(encoding='utf-8'))
+        for tool, folder in [('codex', '.agents'), ('claude-code', '.claude'), ('cursor', '.cursor')]:
+            for name, spec in policy['skills'].items():
+                self.invoke(name, '--tool', tool, '--apply')
+                path = self.project / folder / 'skills' / name
+                self.assertEqual({p.relative_to(path).as_posix() for p in path.rglob('*') if p.is_file()}, set(spec['files']))
+
     def test_local_edit_is_not_replaced(self):
         self.invoke(BRAND, '--apply')
         file = self.target / BRAND / 'SKILL.md'
@@ -79,7 +96,7 @@ class Discovery(unittest.TestCase):
         self.assertEqual(file.read_bytes(), b'local changes')
 
     def test_unknown_and_bulk_requests_do_not_write(self):
-        for name in ('--all', 'newsletter-drafter', '../unexpected'):
+        for name in ('--all', 'skill-router', '../unexpected'):
             self.invoke(name, '--apply', code=2)
         self.assertFalse(self.target.parent.exists())
 

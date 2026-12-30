@@ -1,5 +1,15 @@
 # Changelog
 
+## Curated distribution 2.0.0
+
+Version-Timestamp: 2026-12-30 15:21:14 AST
+
+- Replace broad export with 32 pinned Markdown workflows and eight disjoint packs for Codex and Claude Code.
+- Preserve excluded sources, archived agents, old stack setup files and prior draft workflows. Keep 208 quarantine records separate.
+- Add project copying for Claude Code and Cursor. Keep Codex native project discovery. Preserve local changes in compatibility installers.
+- Retire remote one-line setup instructions. Earlier release notes below describe historical behavior.
+
+
 ## 2026-05-09
 
 - Added generated discovery artifacts: `dist/skills-index.json`, `dist/skills-index.tsv`, `dist/bundles.json`, and `dist/bundles/*.txt`.

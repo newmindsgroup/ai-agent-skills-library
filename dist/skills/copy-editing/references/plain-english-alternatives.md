@@ -1,6 +1,8 @@
 # Plain English Alternatives
 
-Replace complex or pompous words with plain English alternatives.
+Version-Timestamp: 2026-09-15T19:03:10.058784-04:00
+
+Use these as context-dependent suggestions, never automatic replacements. Preserve technical meaning, legal effect, factual certainty and the intended sense of a word. For example, "fabricate evidence" does not simply mean "make evidence", "demonstrate" need not mean "prove", and "outstanding work" does not mean "unpaid work". Retain a precise familiar term when a suggested substitute changes meaning.
 
 Source: Plain English Campaign A-Z of Alternative Words (2001), Australian Government Style Manual (2024), plainlanguage.gov
 
@@ -107,7 +109,7 @@ Source: Plain English Campaign A-Z of Alternative Words (2001), Australian Gover
 | defer | delay, put off |
 | deficiency | lack |
 | delete | remove, cross out |
-| demonstrate | show, prove |
+| demonstrate | show; preserve the original evidential strength |
 | denote | show, mean |
 | designate | name, appoint |
 | despatch/dispatch | send |
@@ -248,7 +250,7 @@ Source: Plain English Campaign A-Z of Alternative Words (2001), Australian Gover
 | optimum | best |
 | option | choice |
 | otherwise | or |
-| outstanding | unpaid |
+| outstanding | remaining (unfinished work); unpaid (debt); excellent (praise) |
 | owing to | because |
 
 ---

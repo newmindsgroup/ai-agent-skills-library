@@ -1,7 +1,4 @@
 business-model-designer
-strategy-frameworks
-okr-frameworks
-metrics-frameworks
-zero-to-launch
-ai-startup-building
-ai-product-patterns
+competitive-monitor
+financial-reporting
+vendor-negotiation-prep
