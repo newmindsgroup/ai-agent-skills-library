@@ -6,6 +6,9 @@ cd "$(dirname "$0")/.."
 
 paths=(
   dist
+  archive/inventory.tsv
+  .agents/plugins/marketplace.json
+  .claude-plugin/marketplace.json
   docs/SKILL-SOURCES.md
   docs/SKILLS-CATALOG.md
   docs/SKILLS-SAFETY.md
@@ -23,7 +26,7 @@ after_diff="$(mktemp)"
 trap 'rm -f "$before_diff" "$after_diff"' EXIT
 git diff --binary -- "${paths[@]}" > "$before_diff"
 
-ruby scripts/sync-skill-library.rb >/tmp/ai-agent-skills-sync-check.log
+ruby scripts/sync-skill-library.rb >/dev/null
 
 after_status="$(git status --porcelain --untracked-files=all -- "${paths[@]}")"
 git diff --binary -- "${paths[@]}" > "$after_diff"

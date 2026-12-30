@@ -1,4 +1,5 @@
+cold-email
+sales-discovery-brief
 inbound-triage
 calendar-scheduler
 pipeline-reporter
-competitive-monitor

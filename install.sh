@@ -1,28 +1,15 @@
 #!/usr/bin/env bash
 #
 # AI Agent Skills Library - universal installer
-# Version-Timestamp: 2026-12-08 09:37:08 AST
+# Version-Timestamp: 2026-12-30 15:19:32 AST
 #
-# Usage:
-#   curl -fsSL https://raw.githubusercontent.com/newmindsgroup/ai-agent-skills-library/main/install.sh | bash
-#   curl -fsSL ... | bash -s -- newsletter-drafter
-#   curl -fsSL ... | bash -s -- newsletter-drafter social-content-drafter
-#   curl -fsSL ... | bash -s -- --bundle codex-essentials
-#   curl -fsSL ... | bash -s -- --category "Frontend, UI, UX, Design"
-#   curl -fsSL ... | bash -s -- --list
-#   curl -fsSL ... | bash -s -- --search "business model"
-#   curl -fsSL ... | bash -s -- --quarantine
-#   curl -fsSL ... | bash -s -- --quarantine-search "stripe"
-#   curl -fsSL ... | bash -s -- --bundles
-#   curl -fsSL ... | bash -s -- --dry-run --bundle agent-foundation
-#   curl -fsSL ... | bash -s -- --force --tool codex --scope project newsletter-drafter
-#
-# Detects supported IDEs and copies skills into the correct folder for each.
+# Compatibility mode. Use the local checkout by default.
+# bash install.sh --tool codex --scope project --bundle agent-foundation --dry-run
 
 set -euo pipefail
 
 REPO_URL="${REPO_URL:-https://github.com/newmindsgroup/ai-agent-skills-library}"
-TARBALL_URL="${TARBALL_URL:-https://github.com/newmindsgroup/ai-agent-skills-library/archive/refs/heads/main.tar.gz}"
+TARBALL_URL="${TARBALL_URL:-}"
 
 SCOPE=""
 FORCED_TOOL=""
@@ -47,8 +34,8 @@ AI Agent Skills Library - universal installer
 
 Usage:
   install.sh [skill-name ...]
-  install.sh --bundle codex-essentials
-  install.sh --category "Frontend, UI, UX, Design"
+  install.sh --bundle agent-foundation
+  install.sh --category "Brand and design"
   install.sh --list
   install.sh --search "business model"
   install.sh --bundles
@@ -63,14 +50,14 @@ Common options:
   --category <name>          install all skills in a generated category
   --list                     list all skills and exit
   --search <query>           search names, categories, sources, bundles, and descriptions
-  --quarantine               list skills removed from the safe-default export
+  --quarantine               list skills removed from the pinned export
   --quarantine-search <q>    search blocked/gated skills and reasons
   --bundles                  list starter packs and exit
   --categories               list categories and exit
   --dry-run                  show what would install without copying files
-  --force                    overwrite selected existing skills
-  --update                   refresh selected existing skills
-  --all                      explicitly install the full safe-default export
+  --force                    preserve existing copies (compatibility flag)
+  --update                   install missing copies only
+  --all                      explicitly install the full pinned export
 USAGE
 }
 
@@ -190,7 +177,7 @@ search_skills() {
   if [[ -f "$INDEX_TSV" ]]; then
     awk -F '\t' -v q="$query" '
       NR > 1 {
-        haystack = tolower($1 " " $2 " " $3 " " $4 " " $5 " " $8 " " $9)
+        haystack = tolower($1 " " $2 " " $3 " " $4 " " $5 " " $8 " " $9 " " $10)
         if (index(haystack, q) > 0) {
           printf "%-36s %-38s %s\n", $1, $2, $9
         }
@@ -256,16 +243,13 @@ TMPDIR="$(mktemp -d)"
 trap 'rm -rf "$TMPDIR"' EXIT
 
 head1 "AI Agent Skills Library installer"
-info "Fetching skills from $REPO_URL"
-if ! curl -fsSL "$TARBALL_URL" | tar -xz -C "$TMPDIR"; then
-  err "Failed to download skills archive."
-  exit 1
+if [[ -n "$TARBALL_URL" ]]; then
+  [[ "$TARBALL_URL" =~ ^(https://github.com/newmindsgroup/ai-agent-skills-library/archive/[a-f0-9]{40}\.tar\.gz|http://127\.0\.0\.1:[0-9]+/fixture\.tar\.gz)$ ]] || { err "Use a pinned repository archive."; exit 1; }
+  curl -fsSL "$TARBALL_URL" | tar -xz -C "$TMPDIR"
+  ARCHIVE_ROOT="$(find_archive_root)" || { err "Missing distribution."; exit 1; }
+else
+  ARCHIVE_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
 fi
-
-ARCHIVE_ROOT="$(find_archive_root)" || {
-  err "Could not locate dist/skills/ directory in archive."
-  exit 1
-}
 SRC_DIR="$ARCHIVE_ROOT/dist/skills"
 if [[ ! -d "$SRC_DIR" ]]; then
   SRC_DIR="$ARCHIVE_ROOT/skills"
@@ -273,6 +257,7 @@ fi
 INDEX_TSV="$ARCHIVE_ROOT/dist/skills-index.tsv"
 QUARANTINE_TSV="$ARCHIVE_ROOT/dist/quarantine-index.tsv"
 RETIREMENT_TSV="$ARCHIVE_ROOT/dist/retirement-index.tsv"
+[[ -s "$QUARANTINE_TSV" && -s "$INDEX_TSV" ]] || { err "Missing policy or index."; exit 1; }
 [[ -f "$RETIREMENT_TSV" ]] || { err "Archive lacks retirement policy. Use a current release."; exit 1; }
 awk -F '\t' '
   NR == 1 { if ($0 != "name\tsource_slug\ttools\tstatus\treason") exit 1; next }
@@ -400,20 +385,11 @@ detect_tools() {
   [[ -d ".opencode"      ]] && found+=("opencode:project")
   [[ -d ".agent"         ]] && found+=("antigravity:project")
 
-  if [[ ${#found[@]} -eq 0 ]]; then
-    command -v claude       >/dev/null 2>&1 && found+=("claude-code:global")
-    command -v cursor       >/dev/null 2>&1 && found+=("cursor:global")
-    command -v codex        >/dev/null 2>&1 && found+=("codex:global")
-    command -v windsurf     >/dev/null 2>&1 && found+=("windsurf:global")
-    command -v opencode     >/dev/null 2>&1 && found+=("opencode:global")
-    [[ -d "$HOME/.gemini/antigravity" ]] && found+=("antigravity:global")
-    [[ -d "$HOME/.claude"   ]] && found+=("claude-code:global")
-    [[ -d "$HOME/.config/opencode" ]] && found+=("opencode:global")
-  fi
-
+  [[ ${#found[@]} -gt 0 ]] || return 0
   printf '%s\n' "${found[@]}" | dedupe
 }
 
+[[ "$SCOPE" != global || -n "$FORCED_TOOL" ]] || { err "Choose one global tool."; exit 64; }
 if [[ -n "$FORCED_TOOL" ]]; then
   effective_scope="${SCOPE:-project}"
   TOOLS_DETECTED=("${FORCED_TOOL}:${effective_scope}")
@@ -463,11 +439,21 @@ plan_skills() {
       done
       warn "Skipping $skill for $selected_tool: $reason" >&2
     else
+      awk -F '\t' -v name="$skill" 'NR>1 && $1==name && $3!="" {n++} END{exit(n!=1)}' "$INDEX_TSV" || { err "Unindexed skill: $skill"; return 1; }
+      if quarantine_record "$skill" >/dev/null; then err "Quarantined: $skill"; return 1; fi
+      [[ -z "$(find "$SRC_DIR/$skill" -type l -print -quit)" ]] || { err "Linked source."; return 1; }
       printf '%s\n' "$skill"
     fi
   done
 }
 for t in "${TOOLS_DETECTED[@]}"; do
+  dest="$(target_dir "${t%%:*}" "${SCOPE:-${t##*:}}")" || { err "Invalid tool or scope."; exit 64; }
+  parent="$dest"
+  while [[ "$parent" != / && "$parent" != . ]]; do
+    [[ ! -L "$parent" && ( ! -e "$parent" || -d "$parent" ) ]] || { err "Unsafe destination."; exit 1; }
+    parent="$(dirname "$parent")"
+  done
+  [[ ! -L AGENTS.md ]] || { err "Linked project instructions."; exit 1; }
   plan_skills "${t%%:*}" > "$TMPDIR/plan-${t%%:*}.txt" || exit 1
 done
 load_plan() {
@@ -476,6 +462,13 @@ load_plan() {
     [[ -z "$skill" ]] || SKILLS_FOR_TOOL+=("$skill")
   done < "$TMPDIR/plan-$1.txt"
 }
+
+for t in "${TOOLS_DETECTED[@]}"; do
+  load_plan "${t%%:*}"
+  if [[ ${#SKILLS_FOR_TOOL[@]} -gt 0 ]]; then
+    python3 -I "$(dirname "${BASH_SOURCE[0]}")/scripts/codex-project-skill.py" --verify-export "$ARCHIVE_ROOT" "${SKILLS_FOR_TOOL[@]}"
+  fi
+done
 
 if [[ "$DRY_RUN" -eq 1 ]]; then
   head1 "Dry run"
@@ -505,13 +498,9 @@ for t in "${TOOLS_DETECTED[@]}"; do
   mkdir -p "$dest"
 
   for skill in "${SKILLS_FOR_TOOL[@]}"; do
-    if [[ -d "$dest/$skill" ]]; then
-      if [[ "$FORCE" -eq 1 ]]; then
-        rm -rf "${dest:?}/${skill:?}"
-      else
-        warn "  $skill already exists at $dest/$skill - skipping (use --force or --update to reinstall)."
-        continue
-      fi
+    if [[ -e "$dest/$skill" || -L "$dest/$skill" ]]; then
+      warn "Preserving existing $dest/$skill. Compare locally before replacement."
+      continue
     fi
     cp -R "$SRC_DIR/$skill" "$dest/"
     ok "  Installed $skill"
@@ -538,6 +527,6 @@ done
 
 head1 "Done"
 ok "$install_count skill(s) installed across ${#TOOLS_DETECTED[@]} tool(s)."
-[[ "$UPDATE" -eq 1 ]] && info "Update mode was enabled; existing selected skills were refreshed."
+[[ "$UPDATE" -eq 1 || "$FORCE" -eq 1 ]] && info "Existing copies were preserved."
 info "Restart your IDE or start a new session for skills to load."
 info "See $REPO_URL for updates and new skills."

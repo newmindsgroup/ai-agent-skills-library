@@ -1,7 +1,7 @@
 # Flat Skills Export
 
 This directory is generated from `../sources/<source>/skills/`.
-It contains only the safe default install set. Skills removed by the safety
+It contains only the pinned distribution. Skills removed by the safety
 policy are preserved under `../quarantine/` and documented in
 `../docs/SKILLS-SAFETY.md`. Retired source variants remain in `sources/`
 for review, excluded by `../manifests/skill-retirement-policy.json`.

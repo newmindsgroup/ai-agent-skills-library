@@ -1,6 +1,6 @@
 ---
 name: brand-blueprint-builder
-description: "Builds a comprehensive brand blueprint for any business — personal brand, founder brand, agency, product company, or service business. Produces a multi-document brand system covering identity, narrative, visual identity, messaging, services & revenue, content engine, and AI operating manual. Use when the user asks to 'build a brand blueprint', 'create a brand book', 'document our brand', 'set up brand foundation', 'do a brand audit and lock decisions', 'write our positioning', 'create brand guidelines', 'redo our brand strategy', or starts a new venture and needs a complete brand foundation. Walks through the work in eight ordered sections with explicit prompts; outputs both supporting documents AND a master blueprint that synthesizes them. Generic across personal vs. commercial brands."
+description: "Build a brand strategy, positioning and visual identity blueprint from approved evidence and stakeholder decisions."
 license: MIT
 metadata:
   version: '1.0.0'
@@ -28,13 +28,13 @@ You produce a complete brand blueprint — a multi-document system that locks ev
 
 If `brand-config.yml` exists, the blueprint reads it for `owner.name`, `brand.primary`, `brand.excluded_entities`, and `owner.timezone`. Otherwise the skill collects those values inline at the start of Section 1.
 
-The skill also writes its outputs to `paths.brand_playbook` (or defaults to `brand-blueprint.md` at the project root) plus the supporting docs listed below.
+Draft in the conversation by default. Save only requested files under an approved project folder. Treat configured paths as suggestions. Reject linked or external paths. Preserve existing work and confirm replacements.
 
 ---
 
 ## Output structure
 
-You produce these files in this exact order:
+For an approved full build, use this order. For a partial brief, return only the requested section and list its dependencies.
 
 ```
 brand/

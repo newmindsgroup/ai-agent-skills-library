@@ -1,6 +1,4 @@
-institutional-ai-operating-principles
-design-methodology
-human-voice
-brand-blueprint-builder
-tool-leverage-heuristics
 brand-ssot-precedence
+brand-blueprint-builder
+design-methodology
+product-experience-review

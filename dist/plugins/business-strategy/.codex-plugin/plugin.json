@@ -1,0 +1,9 @@
+{
+  "name": "business-strategy",
+  "description": "Model a venture, compare competitors, explain results and prepare vendor negotiations.",
+  "version": "2.0.0",
+  "author": {
+    "name": "New Minds Group"
+  },
+  "skills": "./skills/"
+}

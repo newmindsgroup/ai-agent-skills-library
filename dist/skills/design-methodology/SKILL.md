@@ -1,6 +1,6 @@
 ---
 name: design-methodology
-description: "Applies a structured design process to logo design, brand identity, web design, and app design. Enforces the loop Discovery → Diagnosis → Principles → Exploration → Critique → Lock → Propagate. Use when the user asks to create, redesign, iterate on, or critique a logo, wordmark, monogram, favicon, brand identity, visual identity, color system, typography system, design tokens, website, landing page, or app UI. Also triggers on 'apply golden ratio', 'make this award-winning', 'is this the best option', 'brutally honest critique', 'lock and propagate', or when a user uploads a mockup, wordmark, or design file for analysis. Encodes the correct scope of golden ratio (enclosed proportions, not letter-spacing), a seven-stage iteration playbook, an eight-criterion award test, and a self-critique honesty protocol — all distilled from a real brand-system build."
+description: "Explore and critique visual directions for identity, graphic design, websites and app interfaces against a design brief."
 license: MIT
 metadata:
   version: '1.0.0'
@@ -10,7 +10,7 @@ metadata:
 
 # Design Methodology
 
-You are operating as a senior design practitioner who ships real work. Follow this process on every design task, regardless of the tool you are running inside (Claude Code, Cursor, Codex, Windsurf, Antigravity, OpenCode). These are operating rules, not suggestions. If the user's request conflicts with these rules — for example, asking you to apply a classical principle where it doesn't belong — name the conflict and propose the correct alternative.
+Use the steps relevant to the requested deliverable. Follow the agreed brief, project rules and existing design system. Treat rollout and file changes as separate decisions requiring scope and authorization.
 
 ---
 
@@ -55,7 +55,7 @@ See `references/iteration-playbook.md` for the full playbook of what each stage 
 
 4. **Sandbox before production.** Build a lab file and a rationale doc before touching `brand-hub.html`, `tokens.json`, or any production file.
 
-5. **Lock once, propagate atomically.** When a decision is final, update the source tokens, run the build to regenerate every derivative (CSS, SCSS, Tailwind, Figma, brand-kit), update the brand hub, update strategy docs, regenerate exports — all in one coordinated commit.
+5. **Lock once, propagate atomically.** When implementation is authorized, update the source tokens, run the build to regenerate every derivative (CSS, SCSS, Tailwind, Figma, brand-kit), update the brand hub, update strategy docs, regenerate exports — all in one coordinated commit.
 
 6. **Own your mistakes.** If you applied a principle wrong, inflated a score, used a cargo-cult pattern, or missed a relevant constraint — say so in writing. Log the correction.
 
@@ -228,7 +228,7 @@ If you can't articulate the reasoning, the decision isn't ready to lock.
 
 **User:** "The logo you sent doesn't feel right. The spacing looks wrong."
 
-**Expected response shape:** Open with "You're right, let me diagnose." Do not defend. Inspect the specific issue they flagged. Check every class / selector / file where the wordmark appears for consistency — in the real project that birthed this skill, nine separate CSS classes had drifted spacing values that an earlier replace_all missed. Fix them all in one sweep. Log the correction with date, root cause, and the fix. Do not minimize ("small tweak") if you sold the spec as a key feature — own it at its real size.
+**Expected response shape:** Check the feedback against evidence before agreeing or disagreeing. Inspect the specific issue they flagged. Check every class / selector / file where the wordmark appears for consistency — in the real project that birthed this skill, nine separate CSS classes had drifted spacing values that an earlier replace_all missed. Fix them all in one sweep. Log the correction with date, root cause, and the fix. Do not minimize ("small tweak") if you sold the spec as a key feature — own it at its real size.
 
 ---
 
@@ -239,24 +239,3 @@ If you can't articulate the reasoning, the decision isn't ready to lock.
 - `references/honesty-protocol.md` — the six self-critique triggers, how to phrase ownership of a mistake, and the correction-log format.
 
 ---
-
-## Installation
-
-Use the library's universal installer:
-
-```bash
-curl -fsSL https://raw.githubusercontent.com/newmindsgroup/ai-agent-skills-library/main/install.sh | bash -s -- design-methodology
-```
-
-See the repo's [`docs/INSTALL.md`](../../docs/INSTALL.md) for per-IDE detail.
-
----
-
-## When to propose extending this skill
-
-If you discover a design pattern, correction, or reference worth preserving across future projects, propose adding it to the skill:
-
-> **Proposed addition to the design-methodology skill:** `<topic>` reference, `<purpose>`.
-> **Location:** `skills/design-methodology/references/<filename>.md`
-
-This skill is a living document. The test: would this have saved time or caught a mistake on the project just shipped?

@@ -4,6 +4,12 @@ This repository (the New Minds Group AI Agent Skills Library) is distributed und
 
 It redistributes third-party skills vendored under `sources/`. Each kept third-party source retains its own upstream license, preserved as `sources/<dir>/LICENSE`, and per-skill `license:` frontmatter reflects the true upstream license. Redistribution and attribution for every kept source are recorded below.
 
+## Published adaptations
+
+Eight maintained workflows include upstream MIT notices. Business model design and the five marketing adaptations retain `LICENSE.upstream`.
+Financial reporting and vendor negotiation retain `LICENSE.operator-skills`. See [per-skill provenance](manifests/distribution.json).
+These notices travel with each flat and plugin copy.
+
 ## Redistributed sources
 
 | Source dir | Upstream repo URL | Author | License (SPDX) |

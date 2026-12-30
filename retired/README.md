@@ -2,6 +2,8 @@
 
 Version-Timestamp: 2026-11-26 08:09:27 AST
 
+See the [archive inventory](../archive/README.md) for current exclusions. Prior agents, shortcuts and setup scripts are historical only.
+
 Everything listed here is archived, retired, or must not be installed again. Nothing is deleted: archived files sit in `skill-archive/` (ide-config-internal) or `archive/agents/` (ai-agent-skills-library) and come back with one `git mv`.
 
 In this library, ai-agent-skills-library#14 moved the agents listed below into `archive/agents/` and took them out of the installer manifest.

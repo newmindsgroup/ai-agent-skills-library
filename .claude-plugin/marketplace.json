@@ -1,89 +1,81 @@
 {
-  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
   "name": "ai-agent-skills-library",
-  "displayName": "AI Agent Skills Library",
-  "description": "A versioned, code-reviewed library of agentic AI skills, sub-agents, runbooks, prompts, and installers. Works in Claude Code, Cursor, Codex, Windsurf, OpenCode, Cowork, and Antigravity. Skills follow the open Agent Skills specification and stay portable across organizations via brand-config.yml.",
-  "version": "1.7.0",
+  "description": "Optional Markdown workflows for business, design, marketing and delivery.",
   "owner": {
-    "name": "New Minds Group",
-    "url": "https://github.com/newmindsgroup"
+    "name": "New Minds Group"
   },
-  "license": "MIT",
-  "repository": "https://github.com/newmindsgroup/ai-agent-skills-library",
   "plugins": [
     {
       "name": "agent-foundation",
-      "displayName": "Agent Foundation",
-      "description": "Operating principles + design methodology + voice + autonomy playbook + brand SSOT precedence. Load these on every project. Together they make any AI tool act as an institutional agent rather than a chat toy: signal over noise, anti-sycophancy, on-brand voice, multi-disciplinary design discipline, strategic tool-fire decisions, brand canon precedence.",
-      "version": "1.3.0",
-      "skills": [
-        "dist/skills/institutional-ai-operating-principles",
-        "dist/skills/design-methodology",
-        "dist/skills/human-voice",
-        "dist/skills/brand-blueprint-builder",
-        "dist/skills/tool-leverage-heuristics",
-        "dist/skills/brand-ssot-precedence"
-      ]
+      "description": "Resolve brand sources, develop identity and assess digital experiences.",
+      "version": "2.0.0",
+      "author": {
+        "name": "New Minds Group"
+      },
+      "source": "./dist/plugins/agent-foundation"
+    },
+    {
+      "name": "builder-stack",
+      "description": "Plan feature delivery, review interfaces and verify API and release behavior.",
+      "version": "2.0.0",
+      "author": {
+        "name": "New Minds Group"
+      },
+      "source": "./dist/plugins/builder-stack"
+    },
+    {
+      "name": "business-strategy",
+      "description": "Model a venture, compare competitors, explain results and prepare vendor negotiations.",
+      "version": "2.0.0",
+      "author": {
+        "name": "New Minds Group"
+      },
+      "source": "./dist/plugins/business-strategy"
     },
     {
       "name": "content-engine",
-      "displayName": "Content Engine",
-      "description": "Newsletter, social, and brand-drift skills. Drafts content from RSS + voice playbook, scans recently-shipped content for voice drift, never publishes without review-channel approval. Configure via brand-config.yml.",
-      "version": "1.0.0",
-      "skills": [
-        "dist/skills/newsletter-drafter",
-        "dist/skills/social-content-drafter",
-        "dist/skills/voice-drift-scanner"
-      ]
+      "description": "Draft and edit newsletters and social content against brand and evidence requirements.",
+      "version": "2.0.0",
+      "author": {
+        "name": "New Minds Group"
+      },
+      "source": "./dist/plugins/content-engine"
+    },
+    {
+      "name": "marketing-growth",
+      "description": "Research a segment, choose content priorities and plan acquisition experiments.",
+      "version": "2.0.0",
+      "author": {
+        "name": "New Minds Group"
+      },
+      "source": "./dist/plugins/marketing-growth"
     },
     {
       "name": "ops-pipeline",
-      "displayName": "Ops Pipeline",
-      "description": "Inbound triage, calendar scheduling, pipeline reporting, competitive monitoring. Reads your CRM / calendar / inbox, drafts what humans should review, never auto-actions. Configure via brand-config.yml.",
-      "version": "1.0.0",
-      "skills": [
-        "dist/skills/inbound-triage",
-        "dist/skills/calendar-scheduler",
-        "dist/skills/pipeline-reporter",
-        "dist/skills/competitive-monitor"
-      ]
-    },
-    {
-      "name": "agent-self-improvement",
-      "displayName": "Agent Self-Improvement",
-      "description": "Weekly meta-review where the agent proposes updates to its own system prompt based on observed patterns + your corrections. Compounds voice fidelity over time.",
-      "version": "1.0.0",
-      "skills": [
-        "dist/skills/self-improvement-review"
-      ]
-    },
-    {
-      "name": "agency-agents",
-      "displayName": "Agency Agents (16 specialist sub-agents)",
-      "description": "7 specialist sub-agents cherry-picked from msitarzewski/agency-agents (MIT). Auto-route on natural-language triggers via 'Use PROACTIVELY when...' phrases. Coverage: engineering (database-optimizer), workflow mapping (workflow-architect), content (linkedin-content-creator, ai-citation-strategist, document-generator), visual + production gate (image-prompt-engineer, reality-checker). Voice-aware agents defer to project brand voice playbook via the brand-ssot-precedence skill.",
-      "version": "1.1.0",
-      "agents": [
-        "agents/database-optimizer.md",
-        "agents/workflow-architect.md",
-        "agents/linkedin-content-creator.md",
-        "agents/ai-citation-strategist.md",
-        "agents/document-generator.md",
-        "agents/image-prompt-engineer.md",
-        "agents/reality-checker.md"
-      ]
+      "description": "Prepare buyer conversations, outreach, scheduling and pipeline reporting.",
+      "version": "2.0.0",
+      "author": {
+        "name": "New Minds Group"
+      },
+      "source": "./dist/plugins/ops-pipeline"
     },
     {
       "name": "prompt-engineering-expert",
-      "displayName": "Prompt Engineering Expert",
-      "description": "Auto-triggering prompt-engineering capability: design, improve, convert, debug, and operationalize prompts, system prompts, and agent instructions. Autonomous-first with an on-request interactive mode, a gap-detection engine that asks qualifying questions only when needed, self-grading, and a template + conversion-checklist library. Ships the skill, a sub-agent, and the /prompt-engineering-expert and /pe commands.",
-      "version": "1.3.0",
-      "skills": [
-        "dist/skills/prompt-engineering-expert"
-      ],
-      "commands": [
-        "commands/prompt-engineering-expert.md",
-        "commands/pe.md"
-      ]
+      "description": "Design and evaluate reusable prompts and instructions for a defined task.",
+      "version": "2.0.0",
+      "author": {
+        "name": "New Minds Group"
+      },
+      "source": "./dist/plugins/prompt-engineering-expert"
+    },
+    {
+      "name": "release-safety",
+      "description": "Review exposure, data handling, AI reliability, knowledge governance and Laravel releases.",
+      "version": "2.0.0",
+      "author": {
+        "name": "New Minds Group"
+      },
+      "source": "./dist/plugins/release-safety"
     }
   ]
 }

@@ -1,0 +1,9 @@
+{
+  "name": "content-engine",
+  "description": "Draft and edit newsletters and social content against brand and evidence requirements.",
+  "version": "2.0.0",
+  "author": {
+    "name": "New Minds Group"
+  },
+  "skills": "./skills/"
+}

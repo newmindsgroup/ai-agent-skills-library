@@ -19,12 +19,10 @@ ruby scripts/check-links.rb       # local Markdown link check
 - Regenerated paths: `dist/` (flat export, bundles, indexes, README), `manifests/skills-manifest.json`, `docs/SKILL-SOURCES.md`, `docs/SKILLS-TRUST.md`, `docs/STARTER-PACKS.md`, `sources/README.md`, `sources/*/README.md`.
 - Never hand-edit any of the above.
 
-## Commit Attribution
-- AI commits MUST include:
+## Publication and attribution
 
-```
-Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>
-```
+Follow CONTRIBUTING.md. Record the actual tool, version, timestamp and co-author on assisted commits.
+Never credit a model that did not participate. Regenerate both marketplaces and the archive inventory with the library.
 
 ## Structure
 - Canonical skill tree: `sources/<source-slug>/skills/<skill-name>/SKILL.md`.

@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
-# Version-Timestamp: 2026-12-08 09:37:08 AST
+# Version-Timestamp: 2026-12-30 15:19:32 AST
 """Exercise real installers against an isolated, deliberately stale archive."""
 import functools
+import hashlib
+import json
 import http.server
 import os
 from pathlib import Path
@@ -30,6 +32,11 @@ class RetirementInstallTest(unittest.TestCase):
             folder = dist / 'skills' / name
             folder.mkdir(parents=True)
             (folder / 'SKILL.md').write_text('fixture ' + name)
+        manifest = self.archive / 'manifests/distribution.json'
+        manifest.parent.mkdir()
+        manifest.write_text(json.dumps({'skills': {name: {'files': {
+            'SKILL.md': hashlib.sha256(('fixture ' + name).encode()).hexdigest()}}
+            for name in ['safe-skill', 'graphify', 'architecture']}}))
         (dist / 'bundles').mkdir()
         (dist / 'bundles/mixed.txt').write_text('safe-skill\ngraphify\narchitecture\n')
         (dist / 'skills-index.tsv').write_text(
@@ -187,6 +194,39 @@ class RetirementInstallTest(unittest.TestCase):
 
     def test_dry_run_does_not_mutate_destinations(self):
         self.assertEqual(0, self.run_install('--all', '--dry-run').returncode)
+        self.assertFalse((self.project / 'skills').exists())
+
+    def test_modified_skill_survives_refresh(self):
+        target = self.project / 'skills/safe-skill'
+        target.mkdir(parents=True)
+        (target / 'SKILL.md').write_text('owner copy')
+        self.run_install('safe-skill', '--force')
+        self.assertEqual((target / 'SKILL.md').read_text(), 'owner copy')
+
+    def test_stale_quarantine_or_unindexed_export_fails(self):
+        with (self.archive / 'dist/quarantine-index.tsv').open('a') as f:
+            f.write('safe-skill\tquarantine\tfixture-source\t-\t-\tReview\n')
+        self.assertNotEqual(0, self.run_install('safe-skill').returncode)
+        dest = self.archive / 'dist/skills/stale'
+        dest.mkdir()
+        (dest / 'SKILL.md').write_text('unindexed')
+        self.assertNotEqual(0, self.run_install('stale').returncode)
+        self.assertFalse((self.project / 'skills').exists())
+
+    @unittest.skipIf(os.name == 'nt', 'Symlink privileges vary')
+    def test_linked_parent_does_not_redirect_install(self):
+        (self.project / '.claude').symlink_to(self.base, target_is_directory=True)
+        self.assertNotEqual(0, self.run_install('safe-skill', tool='claude-code').returncode)
+        self.assertFalse((self.base / 'skills').exists())
+
+    def test_tampered_and_unexpected_payloads_fail(self):
+        folder = self.archive / 'dist/skills/safe-skill'
+        extra = folder / 'unexpected.sh'
+        extra.write_text('unexpected')
+        self.assertNotEqual(0, self.run_install('safe-skill').returncode)
+        extra.unlink()
+        (folder / 'SKILL.md').write_text('changed')
+        self.assertNotEqual(0, self.run_install('safe-skill').returncode)
         self.assertFalse((self.project / 'skills').exists())
 
     def test_invalid_name_cannot_escape_target(self):

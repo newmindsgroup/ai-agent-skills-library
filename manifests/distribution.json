@@ -1,0 +1,473 @@
+{
+  "version_timestamp": "2026-12-30 15:15:57 AST",
+  "skills": {
+    "brand-ssot-precedence": {
+      "category": "Brand and design",
+      "tags": [
+        "branding",
+        "identity",
+        "graphic-design",
+        "ux",
+        "ui",
+        "web",
+        "app"
+      ],
+      "provenance": "First-party workflow review",
+      "files": {
+        "SKILL.md": "bc549ac784729a7c8ea8f00697906d5b5d9e36ede4b887861ab35102490e3181"
+      }
+    },
+    "brand-blueprint-builder": {
+      "category": "Brand and design",
+      "tags": [
+        "branding",
+        "identity",
+        "graphic-design",
+        "ux",
+        "ui",
+        "web",
+        "app"
+      ],
+      "provenance": "First-party workflow review",
+      "files": {
+        "SKILL.md": "7debb9895bb2eca207c2e87defe77827a1a31dc42477f4abec880673114c51bb",
+        "references/archetype-canon.md": "c022cfa5f80c4b8130a1e7759d1b91750afe1b10e3a9b98ce7a828dd4125e561",
+        "references/blueprint-master-template.md": "22af6a2e7e04dd2f4ade7468005a404331c60994e984d92275ecfc03b84cb7fc",
+        "references/messaging-framework.md": "13f054359912eb420781ed36f5be45dc9da5047e72f7dbb0b9379c6b2d2a66cd",
+        "references/narrative-core.md": "3c8fa1839ff527e273fe4822d94525bbdbba62d78c46e9790f9838db5b335ed1",
+        "references/revenue-architecture.md": "e7d78e5ee294c15c004b510eb85124003d21d9ceb5df6ce20a46ea174d127ee1",
+        "references/visual-identity-system.md": "8ef7b6676b2a56f1eaca9b5a16b972dadfbffa763b4653569142da0a3b88fac3"
+      }
+    },
+    "design-methodology": {
+      "category": "Brand and design",
+      "tags": [
+        "branding",
+        "identity",
+        "graphic-design",
+        "ux",
+        "ui",
+        "web",
+        "app"
+      ],
+      "provenance": "First-party workflow review",
+      "files": {
+        "SKILL.md": "620eddd4d5e2836a081d830ec71f5a29f9200892e0922bcc16a03d812352588c",
+        "references/golden-ratio.md": "c5e5ae0f726694a5bf775effd674287dea5b5fc24be6df440b95e4d6e34defcc",
+        "references/honesty-protocol.md": "38b34d9d8c45c1af780d6940b76d3c58aa7ba61ac96ce0e11cf77f6e149607a4",
+        "references/iteration-playbook.md": "30697e4abb1422e006e34439ddb5077d696fe4a4b57f8dcf76a22a740b8fbf51"
+      }
+    },
+    "product-experience-review": {
+      "category": "Brand and design",
+      "tags": [
+        "branding",
+        "identity",
+        "graphic-design",
+        "ux",
+        "ui",
+        "web",
+        "app"
+      ],
+      "provenance": "First-party workflow review",
+      "files": {
+        "SKILL.md": "982b2be1c304f43c3da9c41687a96c86156a3671032ca6b6722207a856028476"
+      }
+    },
+    "human-voice": {
+      "category": "Editorial and social",
+      "tags": [
+        "copywriting",
+        "editorial",
+        "social-media",
+        "voice"
+      ],
+      "provenance": "First-party workflow review",
+      "files": {
+        "SKILL.md": "0bd467a0b911fc21a47be06686fb8009ab6f3e3ba3a4bad501a8e10b64da12f0"
+      }
+    },
+    "newsletter-drafter": {
+      "category": "Editorial and social",
+      "tags": [
+        "copywriting",
+        "editorial",
+        "social-media",
+        "voice"
+      ],
+      "provenance": "First-party workflow review",
+      "files": {
+        "SKILL.md": "e2d5bb937845ee3c09c04d6e89d2fee7e3241c6585bdaaa9b178029fc06a231a"
+      }
+    },
+    "social-content-drafter": {
+      "category": "Editorial and social",
+      "tags": [
+        "copywriting",
+        "editorial",
+        "social-media",
+        "voice"
+      ],
+      "provenance": "First-party workflow review",
+      "files": {
+        "SKILL.md": "088ed4fcb8a9990e799cc2914b3c615c254104ccc98da832128c24b86bc668b6"
+      }
+    },
+    "voice-drift-scanner": {
+      "category": "Editorial and social",
+      "tags": [
+        "copywriting",
+        "editorial",
+        "social-media",
+        "voice"
+      ],
+      "provenance": "First-party workflow review",
+      "files": {
+        "SKILL.md": "e712e96495078a041aff364cf85eb8953c4988558e49bb8c636fe03084253226"
+      }
+    },
+    "copy-editing": {
+      "category": "Editorial and social",
+      "tags": [
+        "copywriting",
+        "editorial",
+        "social-media",
+        "voice"
+      ],
+      "provenance": "curation/plugins/marketing-growth-curated/PROVENANCE.json",
+      "files": {
+        "LICENSE.upstream": "b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591",
+        "SKILL.md": "50570845da38c0c07f32d212dcf65d613f018af6e1eaf4180e965953274b0e51",
+        "references/content-refresh.md": "50553a162eb2e5af002f494347428846a8d844c00aa7ecbb85e11de23b649625",
+        "references/plain-english-alternatives.md": "e2c58bd34206b8e05eec994cf16fd5c92859da2d12831864bed392303c342d12"
+      }
+    },
+    "customer-research": {
+      "category": "Marketing and advertising",
+      "tags": [
+        "advertising",
+        "marketing",
+        "growth",
+        "research"
+      ],
+      "provenance": "curation/plugins/marketing-growth-curated/PROVENANCE.json",
+      "files": {
+        "LICENSE.upstream": "b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591",
+        "SKILL.md": "6908b981f0e2d9504fb877e2b1de29c6f3008780d9eb551607cc1074f4c7b7f5",
+        "references/source-guides.md": "64973f7f5958985288b6f5e49ed343333d021eee74da5b204101b2791ae7a810"
+      }
+    },
+    "content-strategy": {
+      "category": "Marketing and advertising",
+      "tags": [
+        "advertising",
+        "marketing",
+        "growth",
+        "research"
+      ],
+      "provenance": "curation/plugins/marketing-growth-curated/PROVENANCE.json",
+      "files": {
+        "LICENSE.upstream": "b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591",
+        "SKILL.md": "beaf51f76006fb12c4220b167362bc6ee7e34889a96ed826b9320b1270bcc6b6",
+        "references/headless-cms.md": "131048684b5b661185900a922aa0f3ce117008d0735ba25cc0450fa7ed537b5c"
+      }
+    },
+    "lead-magnets": {
+      "category": "Marketing and advertising",
+      "tags": [
+        "advertising",
+        "marketing",
+        "growth",
+        "research"
+      ],
+      "provenance": "curation/plugins/marketing-growth-curated/PROVENANCE.json",
+      "files": {
+        "LICENSE.upstream": "b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591",
+        "SKILL.md": "88d112459f8dfe3d7588c6a7487988d8b7bfa797842050260768f6add8538b97",
+        "references/benchmarks.md": "d76369f607d46f30cdb5af38874eb2d4369e2e98cf5850aec5ea5e227f9b59e5",
+        "references/format-guide.md": "2692b2aa28f574ba4e3245ddde69b82053a79866ff7460c9bc989075b77c9f52"
+      }
+    },
+    "campaign-brief": {
+      "category": "Marketing and advertising",
+      "tags": [
+        "advertising",
+        "marketing",
+        "growth",
+        "research"
+      ],
+      "provenance": "First-party workflow review",
+      "files": {
+        "SKILL.md": "903f223bebf6aa671ec85cb3f2e8bbcaf59756364be36859bef0f0aae721fffe"
+      }
+    },
+    "cold-email": {
+      "category": "Sales and business development",
+      "tags": [
+        "sales",
+        "prospecting",
+        "business-development"
+      ],
+      "provenance": "curation/plugins/marketing-growth-curated/PROVENANCE.json",
+      "files": {
+        "LICENSE.upstream": "b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591",
+        "SKILL.md": "6d8e456b162a6430b21b8f2c47fdf9facb71cde28eec65d19646f85d40dd3698",
+        "references/benchmarks.md": "dde6b307213bb044ff59c219f7a5759d6cd462da60a40b11f96381c6792d563f",
+        "references/follow-up-sequences.md": "32058e904cdcf3c655e3b880f8510e8c243cb4a93aee153944d2f81eb37cef9b",
+        "references/frameworks.md": "b632853dce5746ba861375ffefd7ff26d28bb7e61a2d7e2339c00f3e3d15cc7f",
+        "references/personalization.md": "ed267672d0881a85a98f1054f4a4b3c3e88838593f9b15a5a6e32ae214528bb5",
+        "references/subject-lines.md": "548c83ca576d9549fbc0f7b7b60e850eb8c5a1f4ce62dd706c787da276003ae0"
+      }
+    },
+    "sales-discovery-brief": {
+      "category": "Sales and business development",
+      "tags": [
+        "sales",
+        "prospecting",
+        "business-development"
+      ],
+      "provenance": "First-party workflow review",
+      "files": {
+        "SKILL.md": "97c22d48dd6d47f4970baac5ff68c22f218f497252967c563035db5d66d477d0"
+      }
+    },
+    "inbound-triage": {
+      "category": "Sales and business development",
+      "tags": [
+        "sales",
+        "prospecting",
+        "business-development"
+      ],
+      "provenance": "First-party workflow review",
+      "files": {
+        "SKILL.md": "7de0e42990d929199c992d31b950214fe654d2897d55c7c969acec58ba0a6d88"
+      }
+    },
+    "calendar-scheduler": {
+      "category": "Sales and business development",
+      "tags": [
+        "sales",
+        "prospecting",
+        "business-development"
+      ],
+      "provenance": "First-party workflow review",
+      "files": {
+        "SKILL.md": "3a4dfde5df203d76cd953364387bb4c55e87977ae619e94903dca77312de388d"
+      }
+    },
+    "pipeline-reporter": {
+      "category": "Sales and business development",
+      "tags": [
+        "sales",
+        "prospecting",
+        "business-development"
+      ],
+      "provenance": "First-party workflow review",
+      "files": {
+        "SKILL.md": "b62b3a8349c73bbd8feb07ac4d2d4caf9fa5b393b7c1626d7a1272d79affe5af"
+      }
+    },
+    "business-model-designer": {
+      "category": "Strategy and finance",
+      "tags": [
+        "strategy",
+        "startups",
+        "finance",
+        "negotiation"
+      ],
+      "provenance": "curation/plugins/business-strategy-curated/PROVENANCE.json",
+      "files": {
+        "LICENSE.upstream": "50b0c6ba431857b97b9d2dc347eb4421c349ade2a9fb5d79202f211c428588c9",
+        "SKILL.md": "113d0a19b308806c393680666e90ea1bf7767623d9d530fa576531732c298edc",
+        "references/ASSEMBLY-WORKFLOW.md": "e622b7bcd310a313027994a6b387616a320f6e327b00c63200e2e98a9e4d5a11"
+      }
+    },
+    "competitive-monitor": {
+      "category": "Strategy and finance",
+      "tags": [
+        "strategy",
+        "startups",
+        "finance",
+        "negotiation"
+      ],
+      "provenance": "First-party workflow review",
+      "files": {
+        "SKILL.md": "18b865255b4e455350efadb009d2f228ae334d1aac00731c071301db2bca23de"
+      }
+    },
+    "financial-reporting": {
+      "category": "Strategy and finance",
+      "tags": [
+        "strategy",
+        "startups",
+        "finance",
+        "negotiation"
+      ],
+      "provenance": "curation/candidates/github-intake-20260916/candidate-package/PROVENANCE.json",
+      "files": {
+        "LICENSE.operator-skills": "554a74c921de55972a4fe1176eef41e5665941a328936ef6542e754f99ade88f",
+        "SKILL.md": "91b30dce3e06ef2810b6b240c468e92434bb73034cfb760fcfba97fda7eee206"
+      }
+    },
+    "vendor-negotiation-prep": {
+      "category": "Strategy and finance",
+      "tags": [
+        "strategy",
+        "startups",
+        "finance",
+        "negotiation"
+      ],
+      "provenance": "curation/candidates/github-intake-20260916/candidate-package/PROVENANCE.json",
+      "files": {
+        "LICENSE.operator-skills": "554a74c921de55972a4fe1176eef41e5665941a328936ef6542e754f99ade88f",
+        "SKILL.md": "3bdbd2dd016fa358f216dbb0720bac39c1ee448bd1e8cf899177f41c2746e828"
+      }
+    },
+    "implementation-plan": {
+      "category": "Web and app development",
+      "tags": [
+        "development",
+        "web",
+        "apps",
+        "testing",
+        "accessibility"
+      ],
+      "provenance": "First-party workflow review",
+      "files": {
+        "SKILL.md": "8ac756f322e57271316c668e8986dc750a86fb91caee82b1eb0c78e828ce337a"
+      }
+    },
+    "frontend-release-quality-gate": {
+      "category": "Web and app development",
+      "tags": [
+        "development",
+        "web",
+        "apps",
+        "testing",
+        "accessibility"
+      ],
+      "provenance": "First-party workflow review",
+      "files": {
+        "SKILL.md": "73c20d82681c4038c0fad28e5f71234d68cd41eac6523fa069196967f1256d1a"
+      }
+    },
+    "api-contract-release-gate": {
+      "category": "Web and app development",
+      "tags": [
+        "development",
+        "web",
+        "apps",
+        "testing",
+        "accessibility"
+      ],
+      "provenance": "First-party workflow review",
+      "files": {
+        "SKILL.md": "5f2e837f7a2527eb875bc64e2d7f46770345fc3018fade693b771d34d727b12c"
+      }
+    },
+    "application-release-audit": {
+      "category": "Web and app development",
+      "tags": [
+        "development",
+        "web",
+        "apps",
+        "testing",
+        "accessibility"
+      ],
+      "provenance": "First-party workflow review",
+      "files": {
+        "SKILL.md": "1f8dff4420d536c6d5ec7917419d437735aaf0d0a05d70a637befd490a6ee419"
+      }
+    },
+    "deployment-secret-exposure-gate": {
+      "category": "Engineering safeguards",
+      "tags": [
+        "security",
+        "privacy",
+        "reliability",
+        "governance"
+      ],
+      "provenance": "First-party workflow review",
+      "files": {
+        "SKILL.md": "e10998c6df5a690b3636abed2e0dd33ef7c9c7f71619b261c6984171f036f933"
+      }
+    },
+    "data-operations-governance": {
+      "category": "Engineering safeguards",
+      "tags": [
+        "security",
+        "privacy",
+        "reliability",
+        "governance"
+      ],
+      "provenance": "First-party workflow review",
+      "files": {
+        "SKILL.md": "585eb1a88c2c984ed07af4cea3fc85059535ff9306157ca4db8eb8fd89abd68b"
+      }
+    },
+    "ai-reliability-evaluation": {
+      "category": "Engineering safeguards",
+      "tags": [
+        "security",
+        "privacy",
+        "reliability",
+        "governance"
+      ],
+      "provenance": "First-party workflow review",
+      "files": {
+        "SKILL.md": "c2cf2618dbac31c08e13427a2725e1d670dbbaa6b9a7487e32b6b42d066f37e1"
+      }
+    },
+    "knowledge-base-governance": {
+      "category": "Engineering safeguards",
+      "tags": [
+        "security",
+        "privacy",
+        "reliability",
+        "governance"
+      ],
+      "provenance": "First-party workflow review",
+      "files": {
+        "SKILL.md": "155f502176a4ee4954012bf873ebd5d478addee59712914471ccea8f4100e06d"
+      }
+    },
+    "laravel-delivery-safety-pack": {
+      "category": "Engineering safeguards",
+      "tags": [
+        "security",
+        "privacy",
+        "reliability",
+        "governance"
+      ],
+      "provenance": "First-party workflow review",
+      "files": {
+        "SKILL.md": "f570781d69ef17f222440ab8300abff1915bb70b767a2abddf92e8338fb9ca64"
+      }
+    },
+    "prompt-engineering-expert": {
+      "category": "Prompt engineering",
+      "tags": [
+        "prompts",
+        "evaluation"
+      ],
+      "provenance": "First-party workflow review",
+      "files": {
+        "SKILL.md": "fb08f4b377d79f6595da3159020056268564b22fce40338da148faabaa7f6bca",
+        "references/anti-patterns.md": "7de9b5ca5881f646e28ea1acd2825ffcd38be87d2cf9cb303d1eb7f5f19b8b43",
+        "references/blueprint.md": "a50143f664d5baaf02538dbbc37274097ab52f3bd9a73abeee1098701cd93b2f",
+        "references/conversion-checklists.md": "00bede20c3072ef45f601376fb1947358342cd77254b45dfb6c5eac96f56bff5",
+        "references/gap-checklist.md": "627ab57a4d74a2eee551cf81544d3c8b9177b2ccb024addd93bb7640f9f7f8f8",
+        "references/model-guide.md": "acd924a7c0607e86c31f9a99e7c17267e02b36b90073b58ee3a91624da062314",
+        "references/quality-rubric.md": "9f13916721cfca887d28945a95fb362adf4fab37eee636a6e80110a3e60b6d4c",
+        "references/templates/README.md": "e65c2443a65dc9ece06fb4235ddd1f1eb322123763a1f2f0182da974409c7c98",
+        "references/templates/agent-system-prompt.md": "2f8a9552464cce0787596524cb5e25eb1af4fb15db973fa9edc05b403aea175a",
+        "references/templates/classification.md": "c1be1af7d348a18e7b48a0af651584120be5697b59a69b85d38d394f843ff4eb",
+        "references/templates/code-generation.md": "64ca2f6ce079d9c35fb59dca98edc26e2b3d6e0aad69719cb9ca10c773c42c06",
+        "references/templates/evaluation-rubric.md": "819b30261e4ee23796e2627573f38e23d1fed7c9dfc25d64eda00e25e43b21ac",
+        "references/templates/extraction.md": "690a5a24119f6b48828333103b5430eab4ee4e801ff5e7b6b54e98c68940c1fa",
+        "references/templates/multi-step-chain.md": "230d44e10db1799dc3ce6aabba23373605487406d02e1efc429fea4b8c8d9a16",
+        "references/templates/rag.md": "129034cf3f2ebd778d8d1feb8a3e51ad6be5c936e22a25cd26f4c4efe7855859"
+      }
+    }
+  }
+}

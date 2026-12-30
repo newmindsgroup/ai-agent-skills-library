@@ -1,0 +1,9 @@
+{
+  "name": "marketing-growth",
+  "description": "Research a segment, choose content priorities and plan acquisition experiments.",
+  "version": "2.0.0",
+  "author": {
+    "name": "New Minds Group"
+  },
+  "skills": "./skills/"
+}
