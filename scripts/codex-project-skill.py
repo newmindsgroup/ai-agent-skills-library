@@ -98,7 +98,7 @@ def main():
         require(not parent.exists() or parent.is_dir(), f'Occupied path: {parent}')
     if target.exists():
         require(target.is_dir(), f'Occupied path: {target}')
-        allowed = set(data) | {str(Path(rel).parent) for rel in data}
+        allowed = set(data) | {parent.as_posix() for rel in data for parent in Path(rel).parents}
         for item in target.rglob('*'):
             check_path(item, project)
             require(item.relative_to(target).as_posix() in allowed, f'Unmanaged file: {item}')

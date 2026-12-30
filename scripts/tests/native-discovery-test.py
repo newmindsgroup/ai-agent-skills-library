@@ -65,12 +65,13 @@ class Discovery(unittest.TestCase):
     def test_native_readback_existing_rules_and_references(self):
         rules = self.project / 'AGENTS.md'
         rules.write_bytes(b'local instructions')
-        for name in (DESIGN, BRAND):
+        for name in (DESIGN, BRAND, 'prompt-engineering-expert'):
             self.invoke(name, '--apply')
             self.invoke(name, '--check')
             self.invoke(name, '--apply')
             self.assertTrue((self.target / name / 'SKILL.md').is_file())
         self.assertTrue((self.target / DESIGN / 'references/iteration-playbook.md').is_file())
+        self.assertTrue((self.target / 'prompt-engineering-expert/references/templates/README.md').is_file())
         self.assertEqual(rules.read_bytes(), b'local instructions')
 
     def test_portable_install_and_check(self):
@@ -84,6 +85,8 @@ class Discovery(unittest.TestCase):
         policy = json.loads((ROOT / 'manifests/distribution.json').read_text(encoding='utf-8'))
         for tool, folder in [('codex', '.agents'), ('claude-code', '.claude'), ('cursor', '.cursor')]:
             for name, spec in policy['skills'].items():
+                self.invoke(name, '--tool', tool, '--apply')
+                self.invoke(name, '--tool', tool, '--check')
                 self.invoke(name, '--tool', tool, '--apply')
                 path = self.project / folder / 'skills' / name
                 self.assertEqual({p.relative_to(path).as_posix() for p in path.rglob('*') if p.is_file()}, set(spec['files']))
