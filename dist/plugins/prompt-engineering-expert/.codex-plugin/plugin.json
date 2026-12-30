@@ -1,7 +1,7 @@
 {
   "name": "prompt-engineering-expert",
   "description": "Design and evaluate reusable prompts and instructions for a defined task.",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "author": {
     "name": "New Minds Group"
   },

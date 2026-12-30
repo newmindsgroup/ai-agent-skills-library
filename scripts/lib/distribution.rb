@@ -1,4 +1,4 @@
-# Version-Timestamp: 2026-12-30 15:13:41 AST
+# Version-Timestamp: 2026-12-30 16:42:35 AST
 require 'digest'
 require 'find'
 
@@ -81,7 +81,7 @@ module Distribution
     packs.each do |pack|
       name = pack.fetch('name')
       path = "./dist/plugins/#{name}"
-      metadata = { 'name' => name, 'description' => pack.fetch('description'), 'version' => '2.0.0', 'author' => claude['owner'] }
+      metadata = { 'name' => name, 'description' => pack.fetch('description'), 'version' => pack.fetch('release', '2.0.0'), 'author' => claude['owner'] }
       %w[claude codex].each do |app|
         dir = "#{path}/.#{app}-plugin"
         FileUtils.mkdir_p(dir)

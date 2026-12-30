@@ -77,6 +77,7 @@
         "design-methodology",
         "product-experience-review"
       ],
+      "release": "2.0.1",
       "count": 4
     },
     {
@@ -144,6 +145,7 @@
         "calendar-scheduler",
         "pipeline-reporter"
       ],
+      "release": "2.0.1",
       "count": 5
     },
     {
@@ -154,6 +156,7 @@
       "skills": [
         "prompt-engineering-expert"
       ],
+      "release": "2.0.1",
       "count": 1
     },
     {
@@ -168,13 +171,14 @@
         "knowledge-base-governance",
         "laravel-delivery-safety-pack"
       ],
+      "release": "2.0.1",
       "count": 5
     }
   ],
   "skills": [
     {
       "name": "ai-reliability-evaluation",
-      "description": "Design and run AI reliability evaluations across prompts, models, tools, agents, RAG, vector search, observability, cost, latency, safety, security boundaries, and release thresholds. Use before shipping or materially changing AI behavior, retrieval, tool access, model routing, or autonomous workflows.",
+      "description": "Compare AI behavior against explicit acceptance cases before changing prompts, routing, retrieval or tool access.",
       "category": "Engineering safeguards",
       "tags": [
         "security",
@@ -505,7 +509,7 @@
     },
     {
       "name": "data-operations-governance",
-      "description": "Route and execute data work safely across profiling, cleaning, validation, contracts, reconciliation, migrations, lineage, pipelines, analytics models, database reliability, and large-scale processing. Use when data correctness, ownership, evidence, sensitivity, or repeatability matters.",
+      "description": "Reconcile imports and migrations against source records, key coverage and integrity constraints. Use for data parity audits.",
       "category": "Engineering safeguards",
       "tags": [
         "security",

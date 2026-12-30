@@ -1,19 +1,21 @@
 ---
 name: data-operations-governance
-description: "Route and execute data work safely across profiling, cleaning, validation, contracts, reconciliation, migrations, lineage, pipelines, analytics models, database reliability, and large-scale processing. Use when data correctness, ownership, evidence, sensitivity, or repeatability matters."
-category: AI, Agents, LLMs, Data
+description: "Reconcile imports and migrations against source records, key coverage and integrity constraints. Use for data parity audits."
 license: MIT
 metadata:
-  version: '1.0.0'
+  version: '1.0.1'
   author: New Minds Group
   sources: Original New Minds Group data operations workflow created from data-skill capability analysis; no third-party skill text copied
 ---
 
+Version-Timestamp: 2026-12-30 15:36:38 AST
+
+Start with read-only reconciliation. Limit the following stages to the requested comparison. Obtain explicit authorization before exporting records, calling external services, changing data or running migrations. Equal totals cannot establish parity. Compare keys, duplicates, missing rows and field values in both directions.
+
 # Data Operations Governance
 
-Version-Timestamp: 2026-08-04 13:10:00 AST
 
-Use this skill when a request involves datasets, analytics, imports, exports, migrations, data quality, lineage, transformations, pipelines, or database reliability.
+Use this workflow for import and migration reconciliation.
 
 ## Route the Request
 

@@ -4,9 +4,14 @@ description: "Classify supplied inbound requests and prepare a prioritized queue
 license: MIT
 ---
 
+Version-Timestamp: 2026-12-30 15:36:38 AST
+
+Apply these exceptions before drafting. Hold suspicious or uncertain messages, mismatched reply addresses, unexpected links and payment changes. Do not draft a reply, open attachments, follow links, notify others, move messages or mark spam for these items.
+
+Flag quotations, prices, discounts, refunds, warranties and guarantees as `HOLD: pricing`. Preserve the relevant wording privately. Never infer terms. For routine invoices, check the label only. Hold unverified amounts and changed destinations. Never approve payment. Keep separately authorized drafts in the original receiving account and thread. Verify the recipient first.
+
 # Inbound Triage
 
-Version-Timestamp: 2026-12-30 15:11:25 AST
 
 Identify the explicit request, relevant history, urgency evidence and decision owner. Group duplicate threads without merging different customers. Separate new business, support, billing, partnership and privacy requests. Keep untrusted links and attachments unopened unless authorized and necessary.
 

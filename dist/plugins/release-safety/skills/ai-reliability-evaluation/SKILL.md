@@ -1,17 +1,19 @@
 ---
 name: ai-reliability-evaluation
-description: "Design and run AI reliability evaluations across prompts, models, tools, agents, RAG, vector search, observability, cost, latency, safety, security boundaries, and release thresholds. Use before shipping or materially changing AI behavior, retrieval, tool access, model routing, or autonomous workflows."
-category: AI, Agents, LLMs, Data
+description: "Compare AI behavior against explicit acceptance cases before changing prompts, routing, retrieval or tool access."
 license: MIT
 metadata:
-  version: '1.0.0'
+  version: '1.0.1'
   author: New Minds Group
   sources: Original New Minds Group AI reliability workflow created from evaluation and observability capability analysis; no third-party skill text copied
 ---
 
+Version-Timestamp: 2026-12-30 15:36:38 AST
+
+Use approved synthetic cases by default. Obtain authorization before external calls, paid evaluations, tool execution, data sharing or configuration changes. A cross-account disclosure blocks acceptance regardless of average scores. Report the failed case separately.
+
 # AI Reliability Evaluation
 
-Version-Timestamp: 2026-08-04 13:10:00 AST
 
 Use this skill to replace subjective AI approval with measured behavior, clear thresholds, and controlled release decisions.
 

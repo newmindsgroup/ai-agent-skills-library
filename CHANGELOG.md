@@ -1,5 +1,14 @@
 # Changelog
 
+## Portable workflow updates 2.0.1
+
+Version-Timestamp: 2026-12-30 16:47:40 AST
+
+- Update the brand, sales, engineering safeguards and prompt packs. The four unchanged packs retain version 2.0.0.
+- Clarify approval boundaries for meeting drafts, inbound requests, sales reporting, AI evaluations and data reconciliation.
+- Align the two optional compatibility snapshots with the six published skills. Archive their earlier evaluation fixtures.
+- Check package hashes, licenses and skill parity during validation. The catalog remains at 32 workflows across eight packs.
+
 ## Curated distribution 2.0.0
 
 Version-Timestamp: 2026-12-30 15:21:14 AST

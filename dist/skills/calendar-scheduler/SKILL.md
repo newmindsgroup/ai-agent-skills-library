@@ -4,9 +4,12 @@ description: "Find candidate meeting times and draft an invitation from authoriz
 license: MIT
 ---
 
+Version-Timestamp: 2026-12-30 15:36:38 AST
+
+Use only named attendees. Confirm time zones, recurrence, protected windows and conflicts before proposing slots. Never infer guest addresses.
+
 # Calendar Scheduler
 
-Version-Timestamp: 2026-12-30 15:11:25 AST
 
 Resolve dates, time zones, duration, working hours, buffers and required participants. Account for daylight saving transitions and date changes. Treat missing availability as unknown. Avoid revealing event titles or details from private calendars.
 

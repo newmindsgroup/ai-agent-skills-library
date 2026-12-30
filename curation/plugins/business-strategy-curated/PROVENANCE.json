@@ -1,8 +1,11 @@
 {
-  "version_timestamp": "2026-09-15T19:32:56.672706-04:00",
-  "upstream": "https://github.com/maigentic/stratarts",
-  "commit": "aea77df147c02445e2e10ece7ae771fcf47009b4",
-  "license": "MIT notice preserved",
-  "changes": "Local wrapper and repaired calculation/scope guidance. Historical raw snapshot and HTML assets excluded.",
-  "scope": "Synthetic-tested canvas and supplied-input economics; HTML unqualified; no commercial viability guarantee"
+  "version_timestamp": "2026-12-30 15:36:38 AST",
+  "library": "newmindsgroup/ai-agent-skills-library",
+  "commit": "0cbccb342bb1944323987d45675f3b77d09bded0",
+  "previous": "0.1.0",
+  "source": "dist/skills",
+  "skills": [
+    "business-model-designer"
+  ],
+  "scope": "Compatibility snapshot outside the marketplaces. Instructions only. MIT notices retained. No implicit external actions."
 }

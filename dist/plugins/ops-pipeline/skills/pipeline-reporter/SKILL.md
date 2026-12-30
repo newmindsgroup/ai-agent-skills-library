@@ -4,9 +4,12 @@ description: "Summarize a supplied sales pipeline snapshot and identify stage ch
 license: MIT
 ---
 
+Version-Timestamp: 2026-12-30 15:36:38 AST
+
+Report missing amounts and stale evidence separately. Never update opportunities or stages.
+
 # Pipeline Reporter
 
-Version-Timestamp: 2026-12-30 15:11:25 AST
 
 Confirm period, timezone, currency, stage definitions and snapshot date. Deduplicate by opportunity ID. Keep reopened deals distinct from new deals. Reconcile opening pipeline plus entries and adjustments minus exits to the closing amount. Show unresolved differences.
 

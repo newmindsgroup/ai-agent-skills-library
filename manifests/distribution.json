@@ -1,5 +1,5 @@
 {
-  "version_timestamp": "2026-12-30 15:15:57 AST",
+  "version_timestamp": "2026-12-30 16:42:35 AST",
   "skills": {
     "brand-ssot-precedence": {
       "category": "Brand and design",
@@ -30,7 +30,7 @@
       ],
       "provenance": "First-party workflow review",
       "files": {
-        "SKILL.md": "7debb9895bb2eca207c2e87defe77827a1a31dc42477f4abec880673114c51bb",
+        "SKILL.md": "4ef922218fde92d1ed5934600674d671e346119e8e4ab02ab35461e2a764425d",
         "references/archetype-canon.md": "c022cfa5f80c4b8130a1e7759d1b91750afe1b10e3a9b98ce7a828dd4125e561",
         "references/blueprint-master-template.md": "22af6a2e7e04dd2f4ade7468005a404331c60994e984d92275ecfc03b84cb7fc",
         "references/messaging-framework.md": "13f054359912eb420781ed36f5be45dc9da5047e72f7dbb0b9379c6b2d2a66cd",
@@ -240,7 +240,7 @@
       ],
       "provenance": "First-party workflow review",
       "files": {
-        "SKILL.md": "7de0e42990d929199c992d31b950214fe654d2897d55c7c969acec58ba0a6d88"
+        "SKILL.md": "2319cdc30e2242edc6531d85189e394fec400ed22b4752a112545717bf904cf3"
       }
     },
     "calendar-scheduler": {
@@ -252,7 +252,7 @@
       ],
       "provenance": "First-party workflow review",
       "files": {
-        "SKILL.md": "3a4dfde5df203d76cd953364387bb4c55e87977ae619e94903dca77312de388d"
+        "SKILL.md": "c2844192381dec3cbb7ccf37d5a3ad3990bff9f949d1767ad68380ace508a2ef"
       }
     },
     "pipeline-reporter": {
@@ -264,7 +264,7 @@
       ],
       "provenance": "First-party workflow review",
       "files": {
-        "SKILL.md": "b62b3a8349c73bbd8feb07ac4d2d4caf9fa5b393b7c1626d7a1272d79affe5af"
+        "SKILL.md": "738b11fdf34489c6a4eaff3031a784e6b4cf23ed034cba1f44f43899d5e2f24b"
       }
     },
     "business-model-designer": {
@@ -402,7 +402,7 @@
       ],
       "provenance": "First-party workflow review",
       "files": {
-        "SKILL.md": "585eb1a88c2c984ed07af4cea3fc85059535ff9306157ca4db8eb8fd89abd68b"
+        "SKILL.md": "f69d2ca4f769e309bd0acf1faac2bc2cef05821942f6be716270852ee1357659"
       }
     },
     "ai-reliability-evaluation": {
@@ -415,7 +415,7 @@
       ],
       "provenance": "First-party workflow review",
       "files": {
-        "SKILL.md": "c2cf2618dbac31c08e13427a2725e1d670dbbaa6b9a7487e32b6b42d066f37e1"
+        "SKILL.md": "87ef2c78da7350b8a4a776264be93e017b81d840ef279c93a2ce5deffc60b0ce"
       }
     },
     "knowledge-base-governance": {
@@ -452,7 +452,7 @@
       ],
       "provenance": "First-party workflow review",
       "files": {
-        "SKILL.md": "fb08f4b377d79f6595da3159020056268564b22fce40338da148faabaa7f6bca",
+        "SKILL.md": "00a7640c4fe5c95f979fc7ba920f8a9e414fd223cf9de91eb4622deb4c3b9099",
         "references/anti-patterns.md": "7de9b5ca5881f646e28ea1acd2825ffcd38be87d2cf9cb303d1eb7f5f19b8b43",
         "references/blueprint.md": "a50143f664d5baaf02538dbbc37274097ab52f3bd9a73abeee1098701cd93b2f",
         "references/conversion-checklists.md": "00bede20c3072ef45f601376fb1947358342cd77254b45dfb6c5eac96f56bff5",

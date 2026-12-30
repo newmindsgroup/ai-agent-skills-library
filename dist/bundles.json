@@ -12,6 +12,7 @@
         "design-methodology",
         "product-experience-review"
       ],
+      "release": "2.0.1",
       "count": 4
     },
     {
@@ -79,6 +80,7 @@
         "calendar-scheduler",
         "pipeline-reporter"
       ],
+      "release": "2.0.1",
       "count": 5
     },
     {
@@ -89,6 +91,7 @@
       "skills": [
         "prompt-engineering-expert"
       ],
+      "release": "2.0.1",
       "count": 1
     },
     {
@@ -103,6 +106,7 @@
         "knowledge-base-governance",
         "laravel-delivery-safety-pack"
       ],
+      "release": "2.0.1",
       "count": 5
     }
   ]

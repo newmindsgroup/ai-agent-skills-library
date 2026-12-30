@@ -11,6 +11,10 @@ metadata:
 
 # Brand Blueprint Builder
 
+Version-Timestamp: 2026-12-30 16:42:35 AST
+
+For a partial brief, deliver only the requested sections. Mark unresolved dependencies as deferred. Apply the full sequence below to complete blueprints.
+
 You produce a complete brand blueprint — a multi-document system that locks every brand decision in one place so the brand can be operated by anyone (humans, agents, agencies, freelancers) without drift.
 
 **Run discipline:**

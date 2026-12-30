@@ -7,6 +7,14 @@ The two marketplaces use the same packages. No pack includes executables, hooks,
 
 [Installation](docs/INSTALL.md) · [All 32 skills](docs/SKILLS-CATALOG.md) · [Pack contents](docs/STARTER-PACKS.md) · [Archive](archive/README.md) · [Safety policy](docs/SKILLS-SAFETY.md)
 
+## Updating another computer
+
+Choose one source for each skill. Check installed plugins and individual skills before adding a pack.
+Use the [installation guide](docs/INSTALL.md) to preview a project copy. Preserve local edits before changing an existing installation.
+
+The 2.0.1 packs narrow AI evaluation, data reconciliation and prompt triggers. They also clarify partial brand briefs and approval boundaries for sales work.
+Earlier standalone plugin snapshots remain outside both marketplaces. Avoid installing them alongside a pack that supplies the same skill.
+
 ## Pick a workflow
 
 | Goal | Pack | Skills | Try first |
@@ -52,4 +60,4 @@ Validate your own session and permissions before using client data. A successful
 
 [Security reporting](SECURITY.md) · [Licenses and upstream notices](NOTICE.md) · [Change log](CHANGELOG.md)
 
-Version-Timestamp: 2026-12-30 15:21:14 AST
+Version-Timestamp: 2026-12-30 16:47:40 AST

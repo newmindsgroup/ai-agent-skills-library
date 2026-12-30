@@ -11,7 +11,8 @@
         "brand-blueprint-builder",
         "design-methodology",
         "product-experience-review"
-      ]
+      ],
+      "release": "2.0.1"
     },
     {
       "name": "content-engine",
@@ -49,7 +50,8 @@
         "inbound-triage",
         "calendar-scheduler",
         "pipeline-reporter"
-      ]
+      ],
+      "release": "2.0.1"
     },
     {
       "name": "business-strategy",
@@ -86,7 +88,8 @@
         "ai-reliability-evaluation",
         "knowledge-base-governance",
         "laravel-delivery-safety-pack"
-      ]
+      ],
+      "release": "2.0.1"
     },
     {
       "name": "prompt-engineering-expert",
@@ -95,7 +98,8 @@
       "recommended_for": "Prompt engineering",
       "skills": [
         "prompt-engineering-expert"
-      ]
+      ],
+      "release": "2.0.1"
     }
   ]
 }

@@ -28,6 +28,9 @@ bash scripts/validate-frontmatter.sh "$SKILLS_ROOT"
 ruby scripts/validate-safety-policy.rb
 python3 scripts/tests/distribution-test.py
 
+# Check portable instructions and compatibility package hashes.
+python3 scripts/tests/portable-release-test.py
+
 # Optional second pass with the Agent Skills CLI.
 if [[ "${FULL_SPEC:-0}" == "1" ]]; then
   validator=()
